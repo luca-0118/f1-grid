@@ -83,9 +83,13 @@ function raceCounts(d: DriverWeekend): d is DriverWeekend & { race: { position: 
   return d.race.position !== null && d.race.status !== 'dns' && d.race.status !== 'dsq';
 }
 
+/**
+ * Qualifying place that overtakes count from. A driver without a qualifying time (DNS) scores no qualifying points
+ * but still overtakes from their official place at the back (GridRival scored Verstappen, Australia 2026, from 20th).
+ */
 function qualiPosition(d: DriverWeekend): number | null {
   const q = d.qualifying;
-  return q.position === null || q.status === 'dsq' || q.status === 'dns' ? null : q.position;
+  return q.position === null || q.status === 'dsq' ? null : q.position;
 }
 
 /** Score every driver in one weekend. Teammates are found via constructorId. */

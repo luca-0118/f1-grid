@@ -199,6 +199,14 @@ describe('talent driver', () => {
     expect(() => teamPoints({ ...team, drivers: ['a', 'e'] }, pts, {}, sal)).toThrow());
 });
 
+describe('no qualifying time (DNS in qualifying)', () => {
+  it('scores 0 qualifying points but overtakes from the official place (Verstappen, Australia 2026: 20th -> 6th)', () => {
+    const r = one(weekend('a', 'x', 20, 6, { qualiStatus: 'dns' }));
+    expect(r.qualifying).toBe(0);
+    expect(r.overtake).toBe(14 * 3);
+  });
+});
+
 describe('8-race rolling average finish (rounded up)', () => {
   it("GridRival's example: 3,1,1,1,1,1,9,3 averages 2.5, rounded up to 3", () =>
     expect(rollingAverageFinish({ a: [3, 1, 1, 1, 1, 1, 9, 3] })).toEqual({ a: 3 }));

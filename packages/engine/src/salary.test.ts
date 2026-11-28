@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { applyEvent, defaultSalary, rankByPoints, replaySalaries, salaryChange } from './salary.ts';
 
 describe('rankByPoints', () => {
-  it('ranks highest points first; ties share the better rank', () =>
+  it('ranks highest points first; ties without a tie-break share the better rank', () =>
     expect(rankByPoints({ a: 100, b: 80, c: 80, d: 10 })).toEqual({ a: 1, b: 2, c: 2, d: 4 }));
+  it('a points tie is broken by race finish (Las Vegas 2026: Bortoleto P12 13th, Lawson P14 14th)', () =>
+    expect(rankByPoints({ lawson: 114, bortoleto: 114, x: 200 }, { lawson: 14, bortoleto: 12, x: 1 })).toEqual({ x: 1, bortoleto: 2, lawson: 3 }));
 });
 
 describe('default salary tables (GridRival 2026: 22 drivers, 11 constructors)', () => {

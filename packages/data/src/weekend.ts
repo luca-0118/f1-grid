@@ -14,6 +14,12 @@ const result = (e: JEntry | undefined): SessionResult =>
   // Missing from the session list = did not take part.
   e ? { position: Number(e.position), status: entryStatus(e) } : { position: null, status: 'dns' };
 
+/** No qualifying result: no qualifying points, but placed at the back (grid slot, or last for a pit-lane start). */
+const missedQualifying = (raceEntry: JEntry, fieldSize: number): SessionResult => ({
+  position: Number(raceEntry.grid) > 0 ? Number(raceEntry.grid) : fieldSize,
+  status: 'dns',
+});
+
 export interface RaceRef {
   year: number;
   round: number;
@@ -32,7 +38,7 @@ export function buildWeekend(seasons: Season[], ref: RaceRef): { weekend: Driver
     return {
       driverId: id,
       constructorId: e.Constructor.constructorId,
-      qualifying: result(quali.find((q) => q.Driver.driverId === id)),
+      qualifying: ((q) => (q ? result(q) : missedQualifying(e, race.Results!.length)))(quali.find((q) => q.Driver.driverId === id)),
       race: { ...result(e), lapsCompleted: Number(e.laps ?? 0) },
       sprint: sprint ? result(sprint.find((s) => s.Driver.driverId === id)) : undefined,
     };

@@ -2,12 +2,18 @@ import { DEFAULT_SALARY, type SalaryConfig } from './config.ts';
 
 export type ElementKind = 'driver' | 'constructor';
 
-/** Rank by fantasy points, highest first. Ties share the better rank (1, 2, 2, 4). */
-export function rankByPoints(points: Record<string, number>): Record<string, number> {
-  const sorted = Object.entries(points).sort((a, b) => b[1] - a[1]);
+/**
+ * Rank by fantasy points, highest first. A points tie is broken by `tiebreak` (lower wins: the race finish), as
+ * GridRival did at Las Vegas 2026 (Bortoleto P12 ranked ahead of Lawson P14 on 114 points each). Still-equal
+ * elements share the better rank (1, 2, 2, 4).
+ */
+export function rankByPoints(points: Record<string, number>, tiebreak: Record<string, number> = {}): Record<string, number> {
+  const tb = (id: string) => tiebreak[id] ?? Infinity;
+  const sorted = Object.entries(points).sort((a, b) => b[1] - a[1] || tb(a[0]) - tb(b[0]));
   const ranks: Record<string, number> = {};
   sorted.forEach(([id, pts], i) => {
-    ranks[id] = i > 0 && pts === sorted[i - 1]![1] ? ranks[sorted[i - 1]![0]]! : i + 1;
+    const prev = sorted[i - 1];
+    ranks[id] = prev && pts === prev[1] && tb(id) === tb(prev[0]) ? ranks[prev[0]]! : i + 1;
   });
   return ranks;
 }
@@ -44,8 +50,9 @@ export function applyEvent(
   points: Record<string, number>,
   kind: ElementKind,
   cfg: SalaryConfig = DEFAULT_SALARY,
+  tiebreak: Record<string, number> = {},
 ): Record<string, number> {
-  const ranks = rankByPoints(points);
+  const ranks = rankByPoints(points, tiebreak);
   const next = { ...salaries };
   for (const [id, rank] of Object.entries(ranks)) {
     const current = salaries[id];
@@ -62,6 +69,8 @@ export function replaySalaries(
   events: Record<string, number>[],
   kind: ElementKind,
   cfg: SalaryConfig = DEFAULT_SALARY,
+  /** Per event, the tie-break for equal points (race finish position). */
+  tiebreaks: Record<string, number>[] = [],
 ): Record<string, number> {
-  return events.reduce<Record<string, number>>((salaries, points) => applyEvent(salaries, points, kind, cfg), {});
+  return events.reduce<Record<string, number>>((salaries, points, i) => applyEvent(salaries, points, kind, cfg, tiebreaks[i]), {});
 }
