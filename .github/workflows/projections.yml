@@ -7,6 +7,8 @@ on:
     - cron: '17 */2 * * 5,6,0' # race weekends (Fri-Sun, UTC): every 2 h, picks up practice, sprint, qualifying
     - cron: '17 6 * * 1-4' # weekdays: line-up, schedule and salary estimates after each race
     - cron: '43 18 * * 1' # Monday after the 17:00 unlock: weekly backtest
+  push:
+    branches: [main] # code changes go live without waiting for the next timer
   workflow_dispatch:
 
 permissions:
