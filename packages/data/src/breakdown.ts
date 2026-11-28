@@ -20,7 +20,7 @@ console.table(
       team: d.constructorId,
       Q: d.qualifying.position,
       R: `${d.race.position}${d.race.status === 'finished' ? '' : ` ${d.race.status}`}`,
-      avgRank: ctx.averageRank[b.driverId],
+      avg: ctx.averageFinish[b.driverId],
       quali: b.qualifying,
       race: b.race,
       sprint: b.sprint,

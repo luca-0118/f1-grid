@@ -73,11 +73,12 @@ export interface SalaryConfig {
 }
 
 export const DEFAULT_SALARY: SalaryConfig = {
-  // Published tables cover 20 drivers / 10 constructors; the 2026 grid has 22 / 11.
+  // GridRival help centre "F1 Driver and Constructor Salaries (Advanced)", 2026 grid: 22 drivers / 11 constructors.
   driverDefaults: [
-    33.0, 31.3, 29.6, 27.9, 26.2, 24.5, 22.8, 21.1, 19.4, 17.7, 16.0, 14.3, 12.6, 10.9, 9.2, 7.5, 5.8, 4.1, 2.4, 0.7,
+    34.0, 32.4, 30.8, 29.2, 27.6, 26.0, 24.4, 22.8, 21.2, 19.6, 18.0, 16.4, 14.8, 13.2, 11.6, 10.0, 8.4, 6.8, 5.2, 3.6,
+    2.0, 0.4,
   ],
-  constructorDefaults: [30.0, 27.2, 24.4, 21.6, 18.8, 16.0, 13.2, 10.4, 7.6, 4.8],
+  constructorDefaults: [30.0, 27.4, 24.8, 22.2, 19.6, 17.0, 14.4, 11.8, 9.2, 6.6, 4.0],
   divisor: 4,
   step: 0.1,
   driverMaxChange: 2,
@@ -94,8 +95,11 @@ export interface ContractConfig {
   earlyReleasePenalty: number;
   /** Races a released element must sit out before it can be re-signed. */
   resignCooldownRaces: number;
-  /** Lockdown lifts this hour (UTC/GMT) on the day after the race. */
-  unlockHourUtc: number;
+  /** GridRival: lockdown lifts "at least 24 hours after the completion of the race", 48 h for Saturday races. */
+  unlockAfterRaceHours: number;
+  saturdayUnlockAfterRaceHours: number;
+  /** Assumed race length, to turn the race start into its completion time. */
+  raceDurationHours: number;
 }
 
 export const DEFAULT_CONTRACTS: ContractConfig = {
@@ -107,7 +111,9 @@ export const DEFAULT_CONTRACTS: ContractConfig = {
   maxContractRaces: 5,
   earlyReleasePenalty: 0.03,
   resignCooldownRaces: 1,
-  unlockHourUtc: 17,
+  unlockAfterRaceHours: 24,
+  saturdayUnlockAfterRaceHours: 48,
+  raceDurationHours: 2,
 };
 
 export interface PredictionConfig {

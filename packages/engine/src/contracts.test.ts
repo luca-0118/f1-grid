@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { advanceContracts, canSign, isLocked, isValidContractLength, lockdownWindow, teamValueAfterRelease } from './contracts.ts';
+import { advanceContracts, canSign, isLocked, isSaturdayRace, isValidContractLength, lockdownWindow, teamValueAfterRelease } from './contracts.ts';
 
 describe('contract length', () => {
   it('1 to 5 races, capped by races left in the season', () => {
@@ -42,13 +42,19 @@ describe('lockdown', () => {
   const quali = new Date('2026-07-04T14:00:00Z');
   const race = new Date('2026-07-05T14:00:00Z');
   const w = lockdownWindow(quali, race);
-  it('starts at qualifying and lifts at 17:00 GMT the day after the race', () => {
+  it('starts at qualifying and lifts 24 h after the race ends (race start + 2 h)', () => {
     expect(w.start.toISOString()).toBe('2026-07-04T14:00:00.000Z');
-    expect(w.end.toISOString()).toBe('2026-07-06T17:00:00.000Z');
+    expect(w.end.toISOString()).toBe('2026-07-06T16:00:00.000Z');
   });
+  it('Saturday races lift after 48 h', () =>
+    expect(lockdownWindow(quali, race, true).end.toISOString()).toBe('2026-07-07T16:00:00.000Z'));
   it('isLocked inside the window only', () => {
     expect(isLocked(new Date('2026-07-04T13:59:00Z'), w)).toBe(false);
     expect(isLocked(new Date('2026-07-05T20:00:00Z'), w)).toBe(true);
-    expect(isLocked(new Date('2026-07-06T17:00:00Z'), w)).toBe(false);
+    expect(isLocked(new Date('2026-07-06T16:00:00Z'), w)).toBe(false);
+  });
+  it('Las Vegas (04:00 UTC Sunday, longitude −115) is a Saturday race locally; Silverstone Sunday is not', () => {
+    expect(isSaturdayRace(new Date('2026-11-22T04:00:00Z'), -115.17)).toBe(true);
+    expect(isSaturdayRace(new Date('2026-07-05T14:00:00Z'), -1.02)).toBe(false);
   });
 });

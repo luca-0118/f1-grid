@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-28T16:53:54.913Z",
+ "generatedAt": "2026-11-28T19:48:12.719Z",
  "tunedOn": [
   2025
  ],
@@ -21,663 +21,663 @@
  "grid": [
   {
    "gridWeight": 0.4,
-   "raceNoise": 3.5,
-   "qualiNoise": 1.5,
-   "decay": 0.75,
-   "driverMae": 22.931
-  },
-  {
-   "gridWeight": 0.4,
    "raceNoise": 2.5,
    "qualiNoise": 3.5,
    "decay": 0.85,
-   "driverMae": 22.935
-  },
-  {
-   "gridWeight": 0.4,
-   "raceNoise": 3.5,
-   "qualiNoise": 1.5,
-   "decay": 0.85,
-   "driverMae": 22.955
+   "driverMae": 23.023
   },
   {
    "gridWeight": 0.4,
    "raceNoise": 2.5,
    "qualiNoise": 2.5,
    "decay": 0.85,
-   "driverMae": 22.957
-  },
-  {
-   "gridWeight": 0.6,
-   "raceNoise": 3.5,
-   "qualiNoise": 1.5,
-   "decay": 0.75,
-   "driverMae": 22.961
-  },
-  {
-   "gridWeight": 0.4,
-   "raceNoise": 2.5,
-   "qualiNoise": 3.5,
-   "decay": 0.75,
-   "driverMae": 22.961
-  },
-  {
-   "gridWeight": 0.6,
-   "raceNoise": 3.5,
-   "qualiNoise": 2.5,
-   "decay": 0.75,
-   "driverMae": 22.965
+   "driverMae": 23.027
   },
   {
    "gridWeight": 0.6,
    "raceNoise": 2.5,
    "qualiNoise": 3.5,
    "decay": 0.75,
-   "driverMae": 22.967
-  },
-  {
-   "gridWeight": 0.6,
-   "raceNoise": 2.5,
-   "qualiNoise": 2.5,
-   "decay": 0.75,
-   "driverMae": 22.974
-  },
-  {
-   "gridWeight": 0.4,
-   "raceNoise": 2.5,
-   "qualiNoise": 2.5,
-   "decay": 0.75,
-   "driverMae": 22.974
-  },
-  {
-   "gridWeight": 0.4,
-   "raceNoise": 3.5,
-   "qualiNoise": 2.5,
-   "decay": 0.75,
-   "driverMae": 22.981
+   "driverMae": 23.044
   },
   {
    "gridWeight": 0.6,
    "raceNoise": 2.5,
    "qualiNoise": 3.5,
    "decay": 0.85,
-   "driverMae": 22.985
-  },
-  {
-   "gridWeight": 0.6,
-   "raceNoise": 3.5,
-   "qualiNoise": 1.5,
-   "decay": 0.85,
-   "driverMae": 22.991
+   "driverMae": 23.046
   },
   {
    "gridWeight": 0.6,
    "raceNoise": 1.5,
    "qualiNoise": 3.5,
    "decay": 0.85,
-   "driverMae": 22.992
-  },
-  {
-   "gridWeight": 0.4,
-   "raceNoise": 3.5,
-   "qualiNoise": 2.5,
-   "decay": 0.85,
-   "driverMae": 22.993
-  },
-  {
-   "gridWeight": 0.6,
-   "raceNoise": 2.5,
-   "qualiNoise": 2.5,
-   "decay": 0.85,
-   "driverMae": 22.993
+   "driverMae": 23.053
   },
   {
    "gridWeight": 0.6,
    "raceNoise": 1.5,
    "qualiNoise": 3.5,
    "decay": 0.75,
-   "driverMae": 22.995
+   "driverMae": 23.057
+  },
+  {
+   "gridWeight": 0.6,
+   "raceNoise": 2.5,
+   "qualiNoise": 2.5,
+   "decay": 0.75,
+   "driverMae": 23.058
   },
   {
    "gridWeight": 0.6,
    "raceNoise": 3.5,
    "qualiNoise": 2.5,
-   "decay": 0.85,
-   "driverMae": 23
-  },
-  {
-   "gridWeight": 0.2,
-   "raceNoise": 3.5,
-   "qualiNoise": 1.5,
-   "decay": 0.85,
-   "driverMae": 23.014
-  },
-  {
-   "gridWeight": 0.2,
-   "raceNoise": 2.5,
-   "qualiNoise": 3.5,
-   "decay": 0.85,
-   "driverMae": 23.037
-  },
-  {
-   "gridWeight": 0.4,
-   "raceNoise": 1.5,
-   "qualiNoise": 3.5,
-   "decay": 0.85,
-   "driverMae": 23.039
-  },
-  {
-   "gridWeight": 0.2,
-   "raceNoise": 2.5,
-   "qualiNoise": 2.5,
-   "decay": 0.85,
-   "driverMae": 23.043
-  },
-  {
-   "gridWeight": 0.4,
-   "raceNoise": 2.5,
-   "qualiNoise": 1.5,
    "decay": 0.75,
-   "driverMae": 23.054
-  },
-  {
-   "gridWeight": 0.2,
-   "raceNoise": 3.5,
-   "qualiNoise": 2.5,
-   "decay": 0.85,
-   "driverMae": 23.056
-  },
-  {
-   "gridWeight": 0.4,
-   "raceNoise": 3.5,
-   "qualiNoise": 3.5,
-   "decay": 0.85,
    "driverMae": 23.063
   },
   {
-   "gridWeight": 0.4,
+   "gridWeight": 0.6,
    "raceNoise": 2.5,
-   "qualiNoise": 1.5,
+   "qualiNoise": 2.5,
    "decay": 0.85,
-   "driverMae": 23.065
-  },
-  {
-   "gridWeight": 0.4,
-   "raceNoise": 1.5,
-   "qualiNoise": 3.5,
-   "decay": 0.75,
    "driverMae": 23.066
   },
   {
-   "gridWeight": 0.2,
-   "raceNoise": 2.5,
+   "gridWeight": 0.4,
+   "raceNoise": 3.5,
    "qualiNoise": 1.5,
+   "decay": 0.85,
+   "driverMae": 23.066
+  },
+  {
+   "gridWeight": 0.6,
+   "raceNoise": 3.5,
+   "qualiNoise": 1.5,
+   "decay": 0.75,
+   "driverMae": 23.07
+  },
+  {
+   "gridWeight": 0.6,
+   "raceNoise": 3.5,
+   "qualiNoise": 2.5,
    "decay": 0.85,
    "driverMae": 23.073
   },
   {
-   "gridWeight": 0.2,
+   "gridWeight": 0.4,
    "raceNoise": 3.5,
    "qualiNoise": 1.5,
    "decay": 0.75,
-   "driverMae": 23.079
+   "driverMae": 23.082
+  },
+  {
+   "gridWeight": 0.4,
+   "raceNoise": 2.5,
+   "qualiNoise": 2.5,
+   "decay": 0.75,
+   "driverMae": 23.087
   },
   {
    "gridWeight": 0.4,
    "raceNoise": 3.5,
-   "qualiNoise": 3.5,
-   "decay": 0.75,
-   "driverMae": 23.085
-  },
-  {
-   "gridWeight": 0.2,
-   "raceNoise": 2.5,
-   "qualiNoise": 3.5,
-   "decay": 0.75,
-   "driverMae": 23.105
-  },
-  {
-   "gridWeight": 0.2,
-   "raceNoise": 2.5,
    "qualiNoise": 2.5,
-   "decay": 0.75,
-   "driverMae": 23.108
+   "decay": 0.85,
+   "driverMae": 23.089
   },
   {
-   "gridWeight": 0.2,
-   "raceNoise": 2.5,
+   "gridWeight": 0.6,
+   "raceNoise": 3.5,
    "qualiNoise": 1.5,
-   "decay": 0.75,
-   "driverMae": 23.115
-  },
-  {
-   "gridWeight": 0.6,
-   "raceNoise": 3.5,
-   "qualiNoise": 3.5,
    "decay": 0.85,
-   "driverMae": 23.117
-  },
-  {
-   "gridWeight": 0.2,
-   "raceNoise": 3.5,
-   "qualiNoise": 3.5,
-   "decay": 0.85,
-   "driverMae": 23.121
-  },
-  {
-   "gridWeight": 0.6,
-   "raceNoise": 3.5,
-   "qualiNoise": 3.5,
-   "decay": 0.75,
-   "driverMae": 23.123
-  },
-  {
-   "gridWeight": 0.2,
-   "raceNoise": 3.5,
-   "qualiNoise": 2.5,
-   "decay": 0.75,
-   "driverMae": 23.131
+   "driverMae": 23.09
   },
   {
    "gridWeight": 0.4,
    "raceNoise": 2.5,
    "qualiNoise": 3.5,
-   "decay": 0.93,
-   "driverMae": 23.178
+   "decay": 0.75,
+   "driverMae": 23.099
   },
   {
-   "gridWeight": 0.6,
+   "gridWeight": 0.4,
+   "raceNoise": 3.5,
+   "qualiNoise": 2.5,
+   "decay": 0.75,
+   "driverMae": 23.11
+  },
+  {
+   "gridWeight": 0.4,
    "raceNoise": 1.5,
-   "qualiNoise": 2.5,
-   "decay": 0.75,
-   "driverMae": 23.185
-  },
-  {
-   "gridWeight": 0.6,
-   "raceNoise": 2.5,
-   "qualiNoise": 1.5,
-   "decay": 0.75,
-   "driverMae": 23.187
-  },
-  {
-   "gridWeight": 0.6,
-   "raceNoise": 2.5,
-   "qualiNoise": 1.5,
+   "qualiNoise": 3.5,
    "decay": 0.85,
-   "driverMae": 23.2
-  },
-  {
-   "gridWeight": 0.6,
-   "raceNoise": 1.5,
-   "qualiNoise": 2.5,
-   "decay": 0.85,
-   "driverMae": 23.202
+   "driverMae": 23.113
   },
   {
    "gridWeight": 0.2,
+   "raceNoise": 2.5,
+   "qualiNoise": 2.5,
+   "decay": 0.85,
+   "driverMae": 23.12
+  },
+  {
+   "gridWeight": 0.2,
+   "raceNoise": 3.5,
+   "qualiNoise": 1.5,
+   "decay": 0.85,
+   "driverMae": 23.127
+  },
+  {
+   "gridWeight": 0.2,
+   "raceNoise": 2.5,
+   "qualiNoise": 3.5,
+   "decay": 0.85,
+   "driverMae": 23.129
+  },
+  {
+   "gridWeight": 0.4,
+   "raceNoise": 2.5,
+   "qualiNoise": 1.5,
+   "decay": 0.85,
+   "driverMae": 23.138
+  },
+  {
+   "gridWeight": 0.2,
+   "raceNoise": 2.5,
+   "qualiNoise": 1.5,
+   "decay": 0.85,
+   "driverMae": 23.162
+  },
+  {
+   "gridWeight": 0.4,
+   "raceNoise": 2.5,
+   "qualiNoise": 1.5,
+   "decay": 0.75,
+   "driverMae": 23.17
+  },
+  {
+   "gridWeight": 0.4,
+   "raceNoise": 3.5,
+   "qualiNoise": 3.5,
+   "decay": 0.85,
+   "driverMae": 23.173
+  },
+  {
+   "gridWeight": 0.2,
+   "raceNoise": 3.5,
+   "qualiNoise": 2.5,
+   "decay": 0.85,
+   "driverMae": 23.176
+  },
+  {
+   "gridWeight": 0.4,
+   "raceNoise": 1.5,
+   "qualiNoise": 3.5,
+   "decay": 0.75,
+   "driverMae": 23.182
+  },
+  {
+   "gridWeight": 0.6,
+   "raceNoise": 3.5,
+   "qualiNoise": 3.5,
+   "decay": 0.85,
+   "driverMae": 23.195
+  },
+  {
+   "gridWeight": 0.6,
    "raceNoise": 3.5,
    "qualiNoise": 3.5,
    "decay": 0.75,
-   "driverMae": 23.209
-  },
-  {
-   "gridWeight": 0.2,
-   "raceNoise": 3.5,
-   "qualiNoise": 1.5,
-   "decay": 0.93,
-   "driverMae": 23.212
-  },
-  {
-   "gridWeight": 0.4,
-   "raceNoise": 3.5,
-   "qualiNoise": 2.5,
-   "decay": 0.93,
-   "driverMae": 23.215
-  },
-  {
-   "gridWeight": 0.4,
-   "raceNoise": 2.5,
-   "qualiNoise": 2.5,
-   "decay": 0.93,
    "driverMae": 23.224
   },
   {
-   "gridWeight": 0.6,
-   "raceNoise": 2.5,
-   "qualiNoise": 3.5,
-   "decay": 0.93,
-   "driverMae": 23.227
-  },
-  {
-   "gridWeight": 0.6,
-   "raceNoise": 1.5,
-   "qualiNoise": 3.5,
-   "decay": 0.93,
-   "driverMae": 23.232
-  },
-  {
-   "gridWeight": 0.2,
-   "raceNoise": 2.5,
-   "qualiNoise": 3.5,
-   "decay": 0.93,
-   "driverMae": 23.232
-  },
-  {
    "gridWeight": 0.4,
    "raceNoise": 3.5,
-   "qualiNoise": 1.5,
-   "decay": 0.93,
-   "driverMae": 23.233
+   "qualiNoise": 3.5,
+   "decay": 0.75,
+   "driverMae": 23.224
   },
   {
    "gridWeight": 0.2,
    "raceNoise": 3.5,
+   "qualiNoise": 1.5,
+   "decay": 0.75,
+   "driverMae": 23.232
+  },
+  {
+   "gridWeight": 0.2,
+   "raceNoise": 2.5,
    "qualiNoise": 2.5,
-   "decay": 0.93,
+   "decay": 0.75,
    "driverMae": 23.24
   },
   {
+   "gridWeight": 0.4,
+   "raceNoise": 2.5,
+   "qualiNoise": 3.5,
+   "decay": 0.93,
+   "driverMae": 23.241
+  },
+  {
    "gridWeight": 0.2,
+   "raceNoise": 2.5,
+   "qualiNoise": 1.5,
+   "decay": 0.75,
+   "driverMae": 23.249
+  },
+  {
+   "gridWeight": 0.2,
+   "raceNoise": 2.5,
+   "qualiNoise": 3.5,
+   "decay": 0.75,
+   "driverMae": 23.25
+  },
+  {
+   "gridWeight": 0.2,
+   "raceNoise": 3.5,
+   "qualiNoise": 3.5,
+   "decay": 0.85,
+   "driverMae": 23.255
+  },
+  {
+   "gridWeight": 0.6,
+   "raceNoise": 1.5,
+   "qualiNoise": 2.5,
+   "decay": 0.75,
+   "driverMae": 23.258
+  },
+  {
+   "gridWeight": 0.6,
+   "raceNoise": 1.5,
+   "qualiNoise": 2.5,
+   "decay": 0.85,
+   "driverMae": 23.266
+  },
+  {
+   "gridWeight": 0.6,
+   "raceNoise": 1.5,
+   "qualiNoise": 3.5,
+   "decay": 0.93,
+   "driverMae": 23.276
+  },
+  {
+   "gridWeight": 0.6,
+   "raceNoise": 2.5,
+   "qualiNoise": 1.5,
+   "decay": 0.75,
+   "driverMae": 23.276
+  },
+  {
+   "gridWeight": 0.6,
+   "raceNoise": 2.5,
+   "qualiNoise": 3.5,
+   "decay": 0.93,
+   "driverMae": 23.28
+  },
+  {
+   "gridWeight": 0.6,
+   "raceNoise": 2.5,
+   "qualiNoise": 1.5,
+   "decay": 0.85,
+   "driverMae": 23.282
+  },
+  {
+   "gridWeight": 0.2,
+   "raceNoise": 3.5,
+   "qualiNoise": 2.5,
+   "decay": 0.75,
+   "driverMae": 23.289
+  },
+  {
+   "gridWeight": 0.4,
    "raceNoise": 2.5,
    "qualiNoise": 2.5,
    "decay": 0.93,
-   "driverMae": 23.253
+   "driverMae": 23.294
   },
   {
    "gridWeight": 0.4,
    "raceNoise": 3.5,
+   "qualiNoise": 2.5,
+   "decay": 0.93,
+   "driverMae": 23.3
+  },
+  {
+   "gridWeight": 0.2,
+   "raceNoise": 2.5,
    "qualiNoise": 3.5,
    "decay": 0.93,
-   "driverMae": 23.254
+   "driverMae": 23.302
+  },
+  {
+   "gridWeight": 0.2,
+   "raceNoise": 3.5,
+   "qualiNoise": 1.5,
+   "decay": 0.93,
+   "driverMae": 23.316
+  },
+  {
+   "gridWeight": 0.4,
+   "raceNoise": 3.5,
+   "qualiNoise": 1.5,
+   "decay": 0.93,
+   "driverMae": 23.317
+  },
+  {
+   "gridWeight": 0.2,
+   "raceNoise": 2.5,
+   "qualiNoise": 2.5,
+   "decay": 0.93,
+   "driverMae": 23.325
   },
   {
    "gridWeight": 0.4,
    "raceNoise": 1.5,
    "qualiNoise": 2.5,
    "decay": 0.85,
-   "driverMae": 23.256
+   "driverMae": 23.327
+  },
+  {
+   "gridWeight": 0.6,
+   "raceNoise": 3.5,
+   "qualiNoise": 2.5,
+   "decay": 0.93,
+   "driverMae": 23.345
+  },
+  {
+   "gridWeight": 0.4,
+   "raceNoise": 3.5,
+   "qualiNoise": 3.5,
+   "decay": 0.93,
+   "driverMae": 23.347
+  },
+  {
+   "gridWeight": 0.6,
+   "raceNoise": 2.5,
+   "qualiNoise": 2.5,
+   "decay": 0.93,
+   "driverMae": 23.354
+  },
+  {
+   "gridWeight": 0.2,
+   "raceNoise": 3.5,
+   "qualiNoise": 2.5,
+   "decay": 0.93,
+   "driverMae": 23.357
   },
   {
    "gridWeight": 0.4,
    "raceNoise": 1.5,
    "qualiNoise": 2.5,
    "decay": 0.75,
-   "driverMae": 23.264
-  },
-  {
-   "gridWeight": 0.6,
-   "raceNoise": 3.5,
-   "qualiNoise": 2.5,
-   "decay": 0.93,
-   "driverMae": 23.268
+   "driverMae": 23.371
   },
   {
    "gridWeight": 0.2,
    "raceNoise": 3.5,
-   "qualiNoise": 3.5,
-   "decay": 0.93,
-   "driverMae": 23.281
-  },
-  {
-   "gridWeight": 0.6,
-   "raceNoise": 2.5,
-   "qualiNoise": 2.5,
-   "decay": 0.93,
-   "driverMae": 23.293
-  },
-  {
-   "gridWeight": 0.4,
-   "raceNoise": 1.5,
-   "qualiNoise": 3.5,
-   "decay": 0.93,
-   "driverMae": 23.306
-  },
-  {
-   "gridWeight": 0.2,
-   "raceNoise": 2.5,
-   "qualiNoise": 1.5,
-   "decay": 0.93,
-   "driverMae": 23.309
-  },
-  {
-   "gridWeight": 0.6,
-   "raceNoise": 3.5,
-   "qualiNoise": 3.5,
-   "decay": 0.93,
-   "driverMae": 23.334
-  },
-  {
-   "gridWeight": 0.6,
-   "raceNoise": 3.5,
-   "qualiNoise": 1.5,
-   "decay": 0.93,
-   "driverMae": 23.352
-  },
-  {
-   "gridWeight": 0.4,
-   "raceNoise": 2.5,
-   "qualiNoise": 1.5,
-   "decay": 0.93,
-   "driverMae": 23.367
-  },
-  {
-   "gridWeight": 0.2,
-   "raceNoise": 1.5,
-   "qualiNoise": 3.5,
-   "decay": 0.85,
-   "driverMae": 23.38
-  },
-  {
-   "gridWeight": 0.6,
-   "raceNoise": 1.5,
-   "qualiNoise": 2.5,
-   "decay": 0.93,
-   "driverMae": 23.448
-  },
-  {
-   "gridWeight": 0.2,
-   "raceNoise": 1.5,
-   "qualiNoise": 2.5,
-   "decay": 0.85,
-   "driverMae": 23.457
-  },
-  {
-   "gridWeight": 0.2,
-   "raceNoise": 1.5,
    "qualiNoise": 3.5,
    "decay": 0.75,
-   "driverMae": 23.479
+   "driverMae": 23.373
   },
   {
    "gridWeight": 0.4,
+   "raceNoise": 1.5,
+   "qualiNoise": 3.5,
+   "decay": 0.93,
+   "driverMae": 23.373
+  },
+  {
+   "gridWeight": 0.2,
+   "raceNoise": 2.5,
+   "qualiNoise": 1.5,
+   "decay": 0.93,
+   "driverMae": 23.382
+  },
+  {
+   "gridWeight": 0.2,
+   "raceNoise": 3.5,
+   "qualiNoise": 3.5,
+   "decay": 0.93,
+   "driverMae": 23.404
+  },
+  {
+   "gridWeight": 0.6,
+   "raceNoise": 3.5,
+   "qualiNoise": 3.5,
+   "decay": 0.93,
+   "driverMae": 23.406
+  },
+  {
+   "gridWeight": 0.6,
+   "raceNoise": 3.5,
+   "qualiNoise": 1.5,
+   "decay": 0.93,
+   "driverMae": 23.435
+  },
+  {
+   "gridWeight": 0.4,
+   "raceNoise": 2.5,
+   "qualiNoise": 1.5,
+   "decay": 0.93,
+   "driverMae": 23.441
+  },
+  {
+   "gridWeight": 0.2,
+   "raceNoise": 1.5,
+   "qualiNoise": 3.5,
+   "decay": 0.85,
+   "driverMae": 23.463
+  },
+  {
+   "gridWeight": 0.6,
    "raceNoise": 1.5,
    "qualiNoise": 2.5,
    "decay": 0.93,
    "driverMae": 23.509
   },
   {
-   "gridWeight": 0.6,
-   "raceNoise": 2.5,
-   "qualiNoise": 1.5,
+   "gridWeight": 0.2,
+   "raceNoise": 1.5,
+   "qualiNoise": 2.5,
+   "decay": 0.85,
+   "driverMae": 23.54
+  },
+  {
+   "gridWeight": 0.4,
+   "raceNoise": 1.5,
+   "qualiNoise": 2.5,
    "decay": 0.93,
-   "driverMae": 23.512
+   "driverMae": 23.566
   },
   {
    "gridWeight": 0.4,
    "raceNoise": 1.5,
    "qualiNoise": 1.5,
    "decay": 0.85,
-   "driverMae": 23.516
+   "driverMae": 23.581
+  },
+  {
+   "gridWeight": 0.6,
+   "raceNoise": 2.5,
+   "qualiNoise": 1.5,
+   "decay": 0.93,
+   "driverMae": 23.583
   },
   {
    "gridWeight": 0.2,
    "raceNoise": 1.5,
    "qualiNoise": 3.5,
    "decay": 0.93,
-   "driverMae": 23.527
+   "driverMae": 23.583
   },
   {
-   "gridWeight": 0.4,
+   "gridWeight": 0.2,
    "raceNoise": 1.5,
-   "qualiNoise": 1.5,
+   "qualiNoise": 3.5,
    "decay": 0.75,
-   "driverMae": 23.528
+   "driverMae": 23.608
   },
   {
    "gridWeight": 0.6,
    "raceNoise": 1.5,
    "qualiNoise": 1.5,
    "decay": 0.85,
-   "driverMae": 23.555
+   "driverMae": 23.62
+  },
+  {
+   "gridWeight": 0.4,
+   "raceNoise": 1.5,
+   "qualiNoise": 1.5,
+   "decay": 0.75,
+   "driverMae": 23.632
   },
   {
    "gridWeight": 0.6,
    "raceNoise": 1.5,
    "qualiNoise": 1.5,
    "decay": 0.75,
-   "driverMae": 23.557
+   "driverMae": 23.649
   },
   {
    "gridWeight": 0.2,
    "raceNoise": 1.5,
    "qualiNoise": 1.5,
    "decay": 0.85,
-   "driverMae": 23.575
-  },
-  {
-   "gridWeight": 0.2,
-   "raceNoise": 1.5,
-   "qualiNoise": 2.5,
-   "decay": 0.75,
-   "driverMae": 23.584
+   "driverMae": 23.653
   },
   {
    "gridWeight": 0.2,
    "raceNoise": 1.5,
    "qualiNoise": 2.5,
    "decay": 0.93,
-   "driverMae": 23.619
+   "driverMae": 23.665
+  },
+  {
+   "gridWeight": 0.2,
+   "raceNoise": 1.5,
+   "qualiNoise": 2.5,
+   "decay": 0.75,
+   "driverMae": 23.713
   },
   {
    "gridWeight": 0.2,
    "raceNoise": 1.5,
    "qualiNoise": 1.5,
-   "decay": 0.75,
-   "driverMae": 23.696
+   "decay": 0.93,
+   "driverMae": 23.758
   },
   {
    "gridWeight": 0.4,
    "raceNoise": 1.5,
    "qualiNoise": 1.5,
    "decay": 0.93,
-   "driverMae": 23.72
-  },
-  {
-   "gridWeight": 0.2,
-   "raceNoise": 1.5,
-   "qualiNoise": 1.5,
-   "decay": 0.93,
-   "driverMae": 23.724
+   "driverMae": 23.761
   },
   {
    "gridWeight": 0.6,
    "raceNoise": 1.5,
    "qualiNoise": 1.5,
    "decay": 0.93,
-   "driverMae": 23.776
+   "driverMae": 23.823
+  },
+  {
+   "gridWeight": 0.2,
+   "raceNoise": 1.5,
+   "qualiNoise": 1.5,
+   "decay": 0.75,
+   "driverMae": 23.825
   }
  ],
  "summary": {
   "races": 21,
-  "driverMae": 23.648,
+  "driverMae": 23.821,
   "constructorMae": 13.893,
-  "naiveMae": 32.324,
-  "spearman": 0.611,
-  "teamActual": 931.095,
-  "bestActual": 1105.429
+  "naiveMae": 32.197,
+  "spearman": 0.644,
+  "teamActual": 922.857,
+  "bestActual": 1081.381
  },
  "races": [
   {
    "year": 2026,
    "round": 1,
    "name": "Australian Grand Prix",
-   "driverMae": 36.656,
-   "spearman": 0.071,
+   "driverMae": 36.614,
+   "spearman": 0.154,
    "team": {
     "drivers": [
-     "norris",
-     "max_verstappen",
-     "russell",
      "piastri",
+     "norris",
+     "russell",
+     "max_verstappen",
      "leclerc"
     ],
     "constructorId": "mclaren",
-    "talentDriverId": "norris",
-    "projected": 1078.954,
-    "actual": 885
+    "talentDriverId": "piastri",
+    "projected": 1091.481,
+    "actual": 782
    },
-   "bestActual": 1132
+   "bestActual": 1161
   },
   {
    "year": 2026,
    "round": 2,
    "name": "Chinese Grand Prix",
-   "driverMae": 44.723,
-   "spearman": 0.178,
+   "driverMae": 44.35,
+   "spearman": 0.171,
    "team": {
     "drivers": [
-     "max_verstappen",
      "norris",
-     "russell",
+     "max_verstappen",
      "piastri",
-     "hadjar"
+     "leclerc",
+     "sainz"
     ],
     "constructorId": "mclaren",
     "talentDriverId": "max_verstappen",
-    "projected": 1165.076,
-    "actual": 740
+    "projected": 1158.291,
+    "actual": 726
    },
-   "bestActual": 1207
+   "bestActual": 1165
   },
   {
    "year": 2026,
    "round": 3,
    "name": "Japanese Grand Prix",
-   "driverMae": 20.488,
-   "spearman": 0.652,
+   "driverMae": 20.298,
+   "spearman": 0.703,
    "team": {
     "drivers": [
      "piastri",
      "norris",
-     "russell",
      "max_verstappen",
+     "leclerc",
      "hadjar"
     ],
     "constructorId": "mclaren",
     "talentDriverId": "piastri",
-    "projected": 1059.834,
-    "actual": 1055
+    "projected": 1065.2,
+    "actual": 1079
    },
-   "bestActual": 1100
+   "bestActual": 1114
   },
   {
    "year": 2026,
    "round": 4,
    "name": "Miami Grand Prix",
-   "driverMae": 22.692,
-   "spearman": 0.45,
+   "driverMae": 22.509,
+   "spearman": 0.587,
    "team": {
     "drivers": [
-     "russell",
      "norris",
      "piastri",
+     "russell",
      "max_verstappen",
-     "hadjar"
+     "hulkenberg"
     ],
     "constructorId": "mclaren",
     "talentDriverId": "piastri",
-    "projected": 1155.457,
-    "actual": 1122
+    "projected": 1160.221,
+    "actual": 1169
    },
    "bestActual": 1244
   },
@@ -685,74 +685,32 @@
    "year": 2026,
    "round": 5,
    "name": "Canadian Grand Prix",
-   "driverMae": 28.979,
-   "spearman": 0.478,
+   "driverMae": 29.232,
+   "spearman": 0.611,
    "team": {
     "drivers": [
      "norris",
-     "russell",
      "piastri",
      "max_verstappen",
-     "hulkenberg"
+     "hadjar",
+     "sainz"
     ],
     "constructorId": "mclaren",
     "talentDriverId": "piastri",
-    "projected": 1135.638,
-    "actual": 960
+    "projected": 1125.509,
+    "actual": 1042
    },
-   "bestActual": 1224
+   "bestActual": 1204
   },
   {
    "year": 2026,
    "round": 6,
    "name": "Monaco Grand Prix",
-   "driverMae": 35.85,
-   "spearman": 0.29,
+   "driverMae": 36.295,
+   "spearman": 0.347,
    "team": {
     "drivers": [
      "norris",
-     "piastri",
-     "russell",
-     "max_verstappen",
-     "hulkenberg"
-    ],
-    "constructorId": "mclaren",
-    "talentDriverId": "piastri",
-    "projected": 1026.715,
-    "actual": 859
-   },
-   "bestActual": 1231
-  },
-  {
-   "year": 2026,
-   "round": 7,
-   "name": "Barcelona Grand Prix",
-   "driverMae": 22.849,
-   "spearman": 0.666,
-   "team": {
-    "drivers": [
-     "piastri",
-     "max_verstappen",
-     "norris",
-     "russell",
-     "hulkenberg"
-    ],
-    "constructorId": "mclaren",
-    "talentDriverId": "piastri",
-    "projected": 1008.937,
-    "actual": 1011
-   },
-   "bestActual": 1094
-  },
-  {
-   "year": 2026,
-   "round": 8,
-   "name": "Austrian Grand Prix",
-   "driverMae": 15.396,
-   "spearman": 0.916,
-   "team": {
-    "drivers": [
-     "antonelli",
      "piastri",
      "max_verstappen",
      "hadjar",
@@ -760,283 +718,325 @@
     ],
     "constructorId": "mclaren",
     "talentDriverId": "piastri",
-    "projected": 990.166,
-    "actual": 1047
+    "projected": 1022.64,
+    "actual": 944
    },
-   "bestActual": 1081
+   "bestActual": 1212
+  },
+  {
+   "year": 2026,
+   "round": 7,
+   "name": "Barcelona Grand Prix",
+   "driverMae": 22.246,
+   "spearman": 0.73,
+   "team": {
+    "drivers": [
+     "norris",
+     "max_verstappen",
+     "piastri",
+     "hadjar",
+     "hulkenberg"
+    ],
+    "constructorId": "mclaren",
+    "talentDriverId": "piastri",
+    "projected": 1011.082,
+    "actual": 1019
+   },
+   "bestActual": 1068
+  },
+  {
+   "year": 2026,
+   "round": 8,
+   "name": "Austrian Grand Prix",
+   "driverMae": 15.175,
+   "spearman": 0.902,
+   "team": {
+    "drivers": [
+     "max_verstappen",
+     "piastri",
+     "hadjar",
+     "arvid_lindblad",
+     "hulkenberg"
+    ],
+    "constructorId": "mclaren",
+    "talentDriverId": "piastri",
+    "projected": 981.791,
+    "actual": 1039
+   },
+   "bestActual": 1057
   },
   {
    "year": 2026,
    "round": 9,
    "name": "British Grand Prix",
-   "driverMae": 23.877,
-   "spearman": 0.633,
+   "driverMae": 24.356,
+   "spearman": 0.645,
    "team": {
     "drivers": [
-     "russell",
      "max_verstappen",
      "piastri",
+     "hadjar",
      "sainz",
      "hulkenberg"
     ],
     "constructorId": "mclaren",
     "talentDriverId": "piastri",
-    "projected": 1062.198,
-    "actual": 884
-   },
-   "bestActual": 1131
-  },
-  {
-   "year": 2026,
-   "round": 10,
-   "name": "Belgian Grand Prix",
-   "driverMae": 16.357,
-   "spearman": 0.704,
-   "team": {
-    "drivers": [
-     "norris",
-     "max_verstappen",
-     "piastri",
-     "hulkenberg",
-     "sainz"
-    ],
-    "constructorId": "mercedes",
-    "talentDriverId": "max_verstappen",
-    "projected": 970.599,
-    "actual": 963
-   },
-   "bestActual": 1043
-  },
-  {
-   "year": 2026,
-   "round": 11,
-   "name": "Hungarian Grand Prix",
-   "driverMae": 21.662,
-   "spearman": 0.692,
-   "team": {
-    "drivers": [
-     "max_verstappen",
-     "piastri",
-     "norris",
-     "hulkenberg",
-     "sainz"
-    ],
-    "constructorId": "mclaren",
-    "talentDriverId": "piastri",
-    "projected": 950.905,
-    "actual": 906
-   },
-   "bestActual": 1074
-  },
-  {
-   "year": 2026,
-   "round": 12,
-   "name": "Dutch Grand Prix",
-   "driverMae": 21.493,
-   "spearman": 0.7,
-   "team": {
-    "drivers": [
-     "russell",
-     "piastri",
-     "arvid_lindblad",
-     "hulkenberg",
-     "sainz"
-    ],
-    "constructorId": "mercedes",
-    "talentDriverId": "piastri",
-    "projected": 1036.264,
-    "actual": 1051
-   },
-   "bestActual": 1185
-  },
-  {
-   "year": 2026,
-   "round": 13,
-   "name": "Italian Grand Prix",
-   "driverMae": 15.778,
-   "spearman": 0.837,
-   "team": {
-    "drivers": [
-     "russell",
-     "piastri",
-     "max_verstappen",
-     "sainz",
-     "ocon"
-    ],
-    "constructorId": "mclaren",
-    "talentDriverId": "piastri",
-    "projected": 949.272,
-    "actual": 986
-   },
-   "bestActual": 1022
-  },
-  {
-   "year": 2026,
-   "round": 14,
-   "name": "Spanish Grand Prix",
-   "driverMae": 20.813,
-   "spearman": 0.743,
-   "team": {
-    "drivers": [
-     "max_verstappen",
-     "piastri",
-     "arvid_lindblad",
-     "sainz",
-     "ocon"
-    ],
-    "constructorId": "mercedes",
-    "talentDriverId": "piastri",
-    "projected": 937,
-    "actual": 933
-   },
-   "bestActual": 1037
-  },
-  {
-   "year": 2026,
-   "round": 15,
-   "name": "Azerbaijan Grand Prix",
-   "driverMae": 25.951,
-   "spearman": 0.548,
-   "team": {
-    "drivers": [
-     "hamilton",
-     "piastri",
-     "bortoleto",
-     "ocon",
-     "sainz"
-    ],
-    "constructorId": "ferrari",
-    "talentDriverId": "bortoleto",
-    "projected": 897.808,
-    "actual": 904
-   },
-   "bestActual": 1087
-  },
-  {
-   "year": 2026,
-   "round": 16,
-   "name": "Bahrain Grand Prix in Malaysia",
-   "driverMae": 23.176,
-   "spearman": 0.519,
-   "team": {
-    "drivers": [
-     "hamilton",
-     "piastri",
-     "lawson",
-     "sainz",
-     "ocon"
-    ],
-    "constructorId": "mclaren",
-    "talentDriverId": "piastri",
-    "projected": 931.824,
-    "actual": 920
-   },
-   "bestActual": 1122
-  },
-  {
-   "year": 2026,
-   "round": 17,
-   "name": "Singapore Grand Prix",
-   "driverMae": 19.002,
-   "spearman": 0.775,
-   "team": {
-    "drivers": [
-     "piastri",
-     "norris",
-     "gasly",
-     "bortoleto",
-     "sainz"
-    ],
-    "constructorId": "mclaren",
-    "talentDriverId": "gasly",
-    "projected": 984.65,
-    "actual": 946
+    "projected": 1055.431,
+    "actual": 874
    },
    "bestActual": 1094
   },
   {
    "year": 2026,
-   "round": 18,
-   "name": "United States Grand Prix",
-   "driverMae": 14.811,
-   "spearman": 0.845,
+   "round": 10,
+   "name": "Belgian Grand Prix",
+   "driverMae": 16.716,
+   "spearman": 0.74,
    "team": {
     "drivers": [
      "piastri",
-     "lawson",
-     "arvid_lindblad",
-     "bortoleto",
+     "max_verstappen",
+     "hadjar",
+     "hulkenberg",
      "sainz"
     ],
-    "constructorId": "mercedes",
-    "talentDriverId": "arvid_lindblad",
-    "projected": 903.877,
-    "actual": 824
+    "constructorId": "mclaren",
+    "talentDriverId": "piastri",
+    "projected": 954.035,
+    "actual": 963
    },
-   "bestActual": 927
+   "bestActual": 994
+  },
+  {
+   "year": 2026,
+   "round": 11,
+   "name": "Hungarian Grand Prix",
+   "driverMae": 21.622,
+   "spearman": 0.722,
+   "team": {
+    "drivers": [
+     "max_verstappen",
+     "piastri",
+     "arvid_lindblad",
+     "hulkenberg",
+     "alonso"
+    ],
+    "constructorId": "mclaren",
+    "talentDriverId": "piastri",
+    "projected": 926.638,
+    "actual": 875
+   },
+   "bestActual": 1049
+  },
+  {
+   "year": 2026,
+   "round": 12,
+   "name": "Dutch Grand Prix",
+   "driverMae": 21.373,
+   "spearman": 0.761,
+   "team": {
+    "drivers": [
+     "max_verstappen",
+     "piastri",
+     "tsunoda",
+     "hulkenberg",
+     "sainz"
+    ],
+    "constructorId": "mclaren",
+    "talentDriverId": "piastri",
+    "projected": 1012.397,
+    "actual": 953
+   },
+   "bestActual": 1129
+  },
+  {
+   "year": 2026,
+   "round": 13,
+   "name": "Italian Grand Prix",
+   "driverMae": 16.497,
+   "spearman": 0.853,
+   "team": {
+    "drivers": [
+     "piastri",
+     "max_verstappen",
+     "hulkenberg",
+     "sainz",
+     "ocon"
+    ],
+    "constructorId": "mclaren",
+    "talentDriverId": "piastri",
+    "projected": 929.65,
+    "actual": 949
+   },
+   "bestActual": 1001
+  },
+  {
+   "year": 2026,
+   "round": 14,
+   "name": "Spanish Grand Prix",
+   "driverMae": 21.348,
+   "spearman": 0.752,
+   "team": {
+    "drivers": [
+     "piastri",
+     "arvid_lindblad",
+     "hulkenberg",
+     "sainz",
+     "ocon"
+    ],
+    "constructorId": "ferrari",
+    "talentDriverId": "hulkenberg",
+    "projected": 871.375,
+    "actual": 832
+   },
+   "bestActual": 989
+  },
+  {
+   "year": 2026,
+   "round": 15,
+   "name": "Azerbaijan Grand Prix",
+   "driverMae": 26.445,
+   "spearman": 0.568,
+   "team": {
+    "drivers": [
+     "piastri",
+     "bortoleto",
+     "hulkenberg",
+     "ocon",
+     "sainz"
+    ],
+    "constructorId": "ferrari",
+    "talentDriverId": "bortoleto",
+    "projected": 864.778,
+    "actual": 899
+   },
+   "bestActual": 1073
+  },
+  {
+   "year": 2026,
+   "round": 16,
+   "name": "Bahrain Grand Prix in Malaysia",
+   "driverMae": 22.861,
+   "spearman": 0.514,
+   "team": {
+    "drivers": [
+     "hamilton",
+     "piastri",
+     "gasly",
+     "sainz",
+     "stroll"
+    ],
+    "constructorId": "mclaren",
+    "talentDriverId": "gasly",
+    "projected": 877.743,
+    "actual": 875
+   },
+   "bestActual": 1095
+  },
+  {
+   "year": 2026,
+   "round": 17,
+   "name": "Singapore Grand Prix",
+   "driverMae": 19.342,
+   "spearman": 0.784,
+   "team": {
+    "drivers": [
+     "piastri",
+     "gasly",
+     "bortoleto",
+     "sainz",
+     "ocon"
+    ],
+    "constructorId": "ferrari",
+    "talentDriverId": "gasly",
+    "projected": 946.283,
+    "actual": 905
+   },
+   "bestActual": 1040
+  },
+  {
+   "year": 2026,
+   "round": 18,
+   "name": "United States Grand Prix",
+   "driverMae": 14.725,
+   "spearman": 0.861,
+   "team": {
+    "drivers": [
+     "piastri",
+     "gasly",
+     "arvid_lindblad",
+     "bortoleto",
+     "albon"
+    ],
+    "constructorId": "mclaren",
+    "talentDriverId": "gasly",
+    "projected": 879.338,
+    "actual": 843
+   },
+   "bestActual": 893
   },
   {
    "year": 2026,
    "round": 19,
    "name": "Mexico City Grand Prix",
-   "driverMae": 20.699,
-   "spearman": 0.757,
+   "driverMae": 20.98,
+   "spearman": 0.746,
+   "team": {
+    "drivers": [
+     "piastri",
+     "arvid_lindblad",
+     "bortoleto",
+     "colapinto",
+     "sainz"
+    ],
+    "constructorId": "mercedes",
+    "talentDriverId": "arvid_lindblad",
+    "projected": 880.129,
+    "actual": 824
+   },
+   "bestActual": 1030
+  },
+  {
+   "year": 2026,
+   "round": 20,
+   "name": "Brazilian Grand Prix",
+   "driverMae": 21.166,
+   "spearman": 0.751,
    "team": {
     "drivers": [
      "piastri",
      "arvid_lindblad",
      "gasly",
      "bortoleto",
-     "colapinto"
+     "alonso"
     ],
     "constructorId": "mercedes",
     "talentDriverId": "arvid_lindblad",
-    "projected": 893.477,
-    "actual": 799
+    "projected": 886.894,
+    "actual": 862
    },
-   "bestActual": 1046
-  },
-  {
-   "year": 2026,
-   "round": 20,
-   "name": "Brazilian Grand Prix",
-   "driverMae": 20.478,
-   "spearman": 0.766,
-   "team": {
-    "drivers": [
-     "russell",
-     "piastri",
-     "arvid_lindblad",
-     "gasly",
-     "bearman"
-    ],
-    "constructorId": "mclaren",
-    "talentDriverId": "arvid_lindblad",
-    "projected": 902.015,
-    "actual": 894
-   },
-   "bestActual": 1002
+   "bestActual": 971
   },
   {
    "year": 2026,
    "round": 21,
    "name": "Las Vegas Grand Prix",
-   "driverMae": 24.87,
-   "spearman": 0.605,
+   "driverMae": 26.095,
+   "spearman": 0.618,
    "team": {
     "drivers": [
-     "russell",
-     "piastri",
+     "hamilton",
+     "gasly",
      "arvid_lindblad",
      "rafael_camara",
-     "gasly"
+     "bortoleto"
     ],
-    "constructorId": "ferrari",
-    "talentDriverId": "arvid_lindblad",
-    "projected": 921.095,
-    "actual": 864
+    "constructorId": "red_bull",
+    "talentDriverId": "gasly",
+    "projected": 897.188,
+    "actual": 926
    },
-   "bestActual": 1131
+   "bestActual": 1126
   }
  ],
  "names": {

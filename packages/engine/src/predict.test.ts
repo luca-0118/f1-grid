@@ -9,7 +9,7 @@ const drivers = ids.map((driverId, i) => ({ driverId, constructorId: `t${i % 2}`
 const history: PastRace[] = Array.from({ length: 10 }, (_, r) => ({
   results: ids.map((driverId, i) => ({ driverId, qualifying: i + 1, race: i + 1, dnf: driverId === 'flaky' && r % 2 === 0 })),
 }));
-const input: PredictInput = { drivers, history, ctx: { raceLaps: 50, averageRank: {} }, sprint: false };
+const input: PredictInput = { drivers, history, ctx: { raceLaps: 50, averageFinish: {} }, sprint: false };
 
 describe('rng', () => {
   it('is deterministic per seed and uniform in [0,1)', () => {

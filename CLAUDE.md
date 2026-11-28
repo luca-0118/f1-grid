@@ -29,27 +29,19 @@ Cross-platform app (Expo: iOS, Android, web) that picks the best GridRival Contr
 - Phase 7 (backtest): done. `npm run backtest -w @gridrival/data`: tunes on last season, evaluates the shipped defaults on this season (2026: driver MAE ~23.6 vs naive 32.3, Spearman 0.61, team 931 vs hindsight best 1105 = 84%). Tuning gain was noise, so defaults are kept and the grid is only reported. Backtest screen reads it.
 - Phase 8 (automation): done. `.github/workflows/projections.yml` (cron every 2 h Fri–Sun, daily Mon–Thu, backtest Mondays; caches `data/`; builds web with `EXPO_BASE_URL`/`EXPO_PUBLIC_DATA_URL`; deploys to Pages). App fetches `${EXPO_PUBLIC_DATA_URL}/projections.json` + backtest, validates shape, keeps the newest of bundled/cached/live. `src/lockdown.tsx`: countdown banner on Best Team + local notification N hours before lockdown (native only; Settings). No server push (no DB for tokens).
 - Phase 9 (polish): done. Offline = bundled snapshot + last download in AsyncStorage. Original icon (leaderboard bars) in `assets/`. `app.config.js` sets the Pages base URL. `eas.json` (preview APK / production) has a placeholder `EXPO_PUBLIC_DATA_URL`. Not yet pushed or built: needs the user's GitHub repo and Expo account.
+- User uses the web app on PC for now (https://luca-0118.github.io/f1-grid/); the iPhone sideload build works but is parked.
 - iPhone: sideloaded (user choice). `.github/workflows/ios-sideload.yml` (manual) builds an unsigned .ipa on macos-latest (prebuild, push entitlement removed, xcodebuild without signing); user installs with Sideloadly. Bundle id / package `com.luca0118.gridrival`. Repo: github.com/luca-0118/f1-grid (user chose to make it public for free Pages), data URL https://luca-0118.github.io/f1-grid. The user commits and pushes themselves.
 
-## Phase 2 choices awaiting user confirmation
-1. Salary change "rounded down" = toward zero (−0.15 → −0.1).
-2. Ties in points rank and 8-race-average rank share the better rank.
-3. Race DSQ removes all race bonuses as well. Qualifying DSQ = 0 qualifying points and no overtake points.
-4. DNS keeps qualifying points.
-5. Teammate comparison uses the official finishing order (DNS/DSQ at the back).
-6. Drivers with no history get no improvement points.
-7. Early release penalty = 3% of current salary.
-8. Lockdown lifts 17:00 UTC (16:00 UTC if GridRival means UK time during BST).
-9. Constructor sprint values are placeholders (driver sprint scale) if the flag is turned on.
-10. Default salary tables cover only 20 drivers / 10 constructors; ranks beyond them use the last value (editable in settings later).
-
-## Phase 5 choices awaiting user confirmation
-1. Budget = team value; a kept contract costs its signed salary, a new signing its current salary.
-2. Talent driver eligibility uses the current salary (<= £18M) and is one of the 5 drivers (engine `teamPoints`).
-3. The optimizer looks one race ahead; it does not plan contract lengths or future races.
-4. Estimated salaries seed race 1 from rank, not GridRival's real opening prices.
-5. Each race weekend (incl. sprint) is one salary event.
+## GridRival rules (checked against gridrival.freshdesk.com, 28 Nov 2026)
+Confirmed and implemented: improvement points vs the driver's OWN 8-race average finish rounded UP (`rollingAverageFinish`); default salary tables 22 drivers £34.0→0.4M (−1.6) / 11 constructors £30.0→4.0M (−2.6); salary change /4, round down to £0.1M, ±£2M/±£3M, min ±£0.1M; contracts 1–5 races, early release 3% of current salary, 1-race re-sign cooldown, team value floor £100M; talent driver = DOUBLE, eligibility on CURRENT salary, full roster; DSQ = 0 quali/race points; DNS race = no race points; quali DNS = no quali points; constructors score race + quali only (no sprint); overtakes from qualifying position (not grid); lockdown starts at qualifying / sprint qualifying, lifts ≥24 h after the race (48 h Saturday races, local day from circuit longitude). 650-point minimum per event exists (does not affect picks).
+Point values confirmed from the user's league Settings → Scoring screenshots (28 Nov 2026): all of `DEFAULT_SCORING` matches (driver quali 50−2, race 100−3, sprint 22−1; overtake +3/place from qualifying position; improvement 1→0, 2→2, 3→4, 4→6, 5→9, 6→12, 7→16, 8→20, 9→25, 10+→30; teammate 1–3→2, 4–7→5, 8–12→8, 13+→12; completion 3 pts at 25/50/75/90% of planned laps, rounded down; constructor quali 30−1, race 60−2; no constructor sprint table).
+Still assumptions:
+1. Talent driver salary limit £18M.
+2. "Round down" of NEGATIVE salary changes = toward zero (−0.15 → −0.1). Positive rounding confirmed by the in-app example (15.8M, 8th → +7.0/4 = 1.75 → +1.7 → 17.5M; tested). Default salary tables confirmed in-app.
+3. Ties share the better rank; a sprint weekend is one salary event; a kept contract counts at its signed salary against the budget.
+4. Season-start improvement averages: GridRival backfills from its "season start ranking"; we use the previous season's races.
+5. The optimizer looks one race ahead; "I signed this team" saves 3-race contracts.
 
 ## Info needed from the user (they will provide it)
 - Confirm repo is public + Pages enabled (Source: GitHub Actions), then the first Projections and iOS runs.
-- Answers to the Phase 2 and Phase 5 choices above, and the GridRival lockdown start on sprint weekends (assumed: sprint qualifying).
+- Talent driver salary limit (assumed £18M).

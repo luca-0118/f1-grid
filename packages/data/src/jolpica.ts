@@ -25,7 +25,7 @@ export interface JRace {
   raceName: string;
   date: string;
   time?: string;
-  Circuit: { circuitId: string; circuitName: string };
+  Circuit: { circuitId: string; circuitName: string; Location?: { lat: string; long: string } };
   Results?: JEntry[];
   QualifyingResults?: JEntry[];
   SprintResults?: JEntry[];

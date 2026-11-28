@@ -1,4 +1,4 @@
-import { averageFinishRanks, type DriverWeekend, type SessionResult, type SessionStatus, type WeekendContext } from '@gridrival/engine';
+import { rollingAverageFinish, type DriverWeekend, type SessionResult, type SessionStatus, type WeekendContext } from '@gridrival/engine';
 import type { JEntry, JRace, Season } from './jolpica.ts';
 
 /** Jolpica positionText: number = classified, R retired, D/E disqualified/excluded, W withdrawn, N/F not classified. */
@@ -40,8 +40,8 @@ export function buildWeekend(seasons: Season[], ref: RaceRef): { weekend: Driver
 
   // Scheduled distance = laps of the winner (a red-flag shortened race is then the official distance).
   const raceLaps = Number(race.Results.find((e) => e.position === '1')?.laps ?? 0);
-  const averageRank = averageFinishRanks(finishHistory(seasons, ref, weekend.map((d) => d.driverId)));
-  return { weekend, ctx: { raceLaps, averageRank }, raceName: `${ref.year} ${race.raceName}` };
+  const averageFinish = rollingAverageFinish(finishHistory(seasons, ref, weekend.map((d) => d.driverId)));
+  return { weekend, ctx: { raceLaps, averageFinish }, raceName: `${ref.year} ${race.raceName}` };
 }
 
 /** Races before `ref`, oldest first, across seasons. */

@@ -38,12 +38,24 @@ export function advanceContracts(contracts: Contract[]): { active: Contract[]; e
   return { active: next.filter((c) => c.racesLeft > 0), expired: next.filter((c) => c.racesLeft <= 0) };
 }
 
-/** Lockdown runs from the start of qualifying until `unlockHourUtc` on the day after the race. */
-export function lockdownWindow(qualifyingStart: Date, raceStart: Date, cfg = DEFAULT_CONTRACTS): { start: Date; end: Date } {
-  const end = new Date(
-    Date.UTC(raceStart.getUTCFullYear(), raceStart.getUTCMonth(), raceStart.getUTCDate() + 1, cfg.unlockHourUtc),
-  );
-  return { start: qualifyingStart, end };
+/**
+ * Lockdown runs from the start of qualifying (sprint qualifying on sprint weekends: pass that as `lockStart`) until
+ * 24 h after the race ends, 48 h for races held on a Saturday (local time). GridRival says "at least": an
+ * investigation can keep it locked longer, so `end` is the earliest unlock.
+ */
+export function lockdownWindow(
+  lockStart: Date,
+  raceStart: Date,
+  saturdayRace = false,
+  cfg = DEFAULT_CONTRACTS,
+): { start: Date; end: Date } {
+  const hours = cfg.raceDurationHours + (saturdayRace ? cfg.saturdayUnlockAfterRaceHours : cfg.unlockAfterRaceHours);
+  return { start: lockStart, end: new Date(raceStart.getTime() + hours * 3_600_000) };
+}
+
+/** Local weekday of a race from its UTC start and the circuit longitude (15° per hour, no DST: good to ~1 h). */
+export function isSaturdayRace(raceStart: Date, longitude: number): boolean {
+  return new Date(raceStart.getTime() + (longitude / 15) * 3_600_000).getUTCDay() === 6;
 }
 
 export function isLocked(now: Date, window: { start: Date; end: Date }): boolean {

@@ -49,6 +49,8 @@ export interface ProjectionsFile {
     date: string;
     /** First session that locks teams (sprint qualifying on sprint weekends, else qualifying), ISO. */
     lockdownStart: string;
+    /** Race is on a Saturday locally: lockdown lifts 48 h after it instead of 24 h. */
+    saturdayRace?: boolean;
     sprint: boolean;
     qualifyingKnown: boolean;
     sprintKnown: boolean;

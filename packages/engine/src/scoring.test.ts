@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_SCORING } from './config.ts';
 import {
-  averageFinishRanks,
+  rollingAverageFinish,
   completionPoints,
   improvementPoints,
   overtakePoints,
@@ -29,7 +29,7 @@ function weekend(
   };
 }
 
-const ctx = { raceLaps: 78, averageRank: {} as Record<string, number> };
+const ctx = { raceLaps: 78, averageFinish: {} as Record<string, number> };
 const one = (d: DriverWeekend, c = ctx) => scoreDrivers([d], c)[0]!;
 
 describe('driver qualifying: 50 − 2·(pos−1)', () => {
@@ -82,7 +82,7 @@ describe('improvement points vs 8-race-average rank', () => {
     [15, 30],
   ])('%i places improved = %i', (gained, pts) => expect(improvementPoints(20, 20 - gained)).toBe(pts));
   it('worked example: average rank 7th, finishes 3rd = 4 places = 6 points', () =>
-    expect(one(weekend('a', 'x', 3, 3), { raceLaps: 78, averageRank: { a: 7 } }).improvement).toBe(6));
+    expect(one(weekend('a', 'x', 3, 3), { raceLaps: 78, averageFinish: { a: 7 } }).improvement).toBe(6));
   it('finishing at or below the average rank = 0', () => {
     expect(improvementPoints(5, 5)).toBe(0);
     expect(improvementPoints(5, 9)).toBe(0);
@@ -136,7 +136,7 @@ describe('special cases', () => {
     expect(r.completion).toBe(6);
   });
   it('DNS: no race points and no bonus points (qualifying still counts)', () => {
-    const r = one(weekend('a', 'x', 10, 22, { status: 'dns' }), { raceLaps: 78, averageRank: { a: 22 } });
+    const r = one(weekend('a', 'x', 10, 22, { status: 'dns' }), { raceLaps: 78, averageFinish: { a: 22 } });
     expect(r).toMatchObject({ qualifying: 32, race: 0, overtake: 0, improvement: 0, teammate: 0, completion: 0 });
   });
   it('race DSQ: 0 for the race, qualifying still counts', () => {
@@ -153,7 +153,7 @@ describe('special cases', () => {
 describe('full driver breakdown', () => {
   it('sums every category', () => {
     const d = weekend('a', 'x', 8, 3, { laps: 78, sprint: 4 });
-    const r = scoreDrivers([d, weekend('b', 'x', 9, 10)], { raceLaps: 78, averageRank: { a: 7 } })[0]!;
+    const r = scoreDrivers([d, weekend('b', 'x', 9, 10)], { raceLaps: 78, averageFinish: { a: 7 } })[0]!;
     // quali 36, race 94, sprint 19, overtake 15, improvement 6, teammate 5, completion 12
     expect(r).toEqual({
       driverId: 'a',
@@ -199,16 +199,13 @@ describe('talent driver', () => {
     expect(() => teamPoints({ ...team, drivers: ['a', 'e'] }, pts, {}, sal)).toThrow());
 });
 
-describe('8-race average finish rank', () => {
-  it('uses only the last 8 races and ranks lowest average first', () => {
-    const ranks = averageFinishRanks({
-      a: [20, 20, 1, 1, 1, 1, 1, 1, 1, 1], // last 8 avg 1
-      b: [2, 2, 2, 2, 2, 2, 2, 2], // avg 2
-      c: [3],
-    });
-    expect(ranks).toEqual({ a: 1, b: 2, c: 3 });
-  });
-  it('ties share the better rank; drivers without races are unranked', () => {
-    expect(averageFinishRanks({ a: [4], b: [4], c: [9], d: [] })).toEqual({ a: 1, b: 1, c: 3 });
+describe('8-race rolling average finish (rounded up)', () => {
+  it("GridRival's example: 3,1,1,1,1,1,9,3 averages 2.5, rounded up to 3", () =>
+    expect(rollingAverageFinish({ a: [3, 1, 1, 1, 1, 1, 9, 3] })).toEqual({ a: 3 }));
+  it('uses only the last 8 races; an exact average stays put; no races = absent', () =>
+    expect(rollingAverageFinish({ a: [20, 20, 1, 1, 1, 1, 1, 1, 1, 1], b: [2, 2, 2, 2], c: [] })).toEqual({ a: 1, b: 2 }));
+  it('improvement counts places above the rounded-up average (finish 2nd vs avg 3 = 1 place = 0 pts, 1st = 2 places)', () => {
+    expect(one(weekend('a', 'x', 5, 2), { raceLaps: 78, averageFinish: { a: 3 } }).improvement).toBe(0);
+    expect(one(weekend('a', 'x', 5, 1), { raceLaps: 78, averageFinish: { a: 3 } }).improvement).toBe(2);
   });
 });

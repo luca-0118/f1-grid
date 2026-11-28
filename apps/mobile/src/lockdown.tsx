@@ -8,7 +8,7 @@ import { useStore } from '@/store';
 import { colors } from '@/theme';
 
 export function windowFor(race: ProjectionsFile['race']) {
-  return lockdownWindow(new Date(race.lockdownStart), new Date(race.date));
+  return lockdownWindow(new Date(race.lockdownStart), new Date(race.date), race.saturdayRace ?? false);
 }
 
 export function formatSpan(ms: number): string {
@@ -37,7 +37,7 @@ export function LockdownBanner() {
   const text = before
     ? `LOCKS IN ${formatSpan(w.start.getTime() - now.getTime())} · ${w.start.toLocaleString(undefined, { weekday: 'short', hour: '2-digit', minute: '2-digit' })}`
     : locked
-      ? `LOCKED · opens ${w.end.toLocaleString(undefined, { weekday: 'short', hour: '2-digit', minute: '2-digit' })}`
+      ? `LOCKED · opens ~${w.end.toLocaleString(undefined, { weekday: 'short', hour: '2-digit', minute: '2-digit' })}`
       : 'WEEKEND OVER · waiting for the next projections';
   return (
     <Text accessibilityRole="text" style={[ui.tag, { alignSelf: 'flex-start', color: before ? colors.green : colors.yellow, borderColor: before ? colors.green : colors.yellow }]}>

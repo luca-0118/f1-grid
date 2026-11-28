@@ -3,9 +3,10 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  averageFinishRanks,
   DEFAULT_PREDICTION,
+  isSaturdayRace,
   predictWeekend,
+  rollingAverageFinish,
   replaySalaries,
   scoreConstructors,
   scoreDrivers,
@@ -97,7 +98,7 @@ export function prepareWeekend(seasons: Season[], opts: ProjectOptions = {}): Pr
   // Distance: winner's laps the last time we raced at this circuit, else the last race's.
   const sameCircuit = before.filter((b) => b.race.Circuit.circuitId === race.Circuit.circuitId).at(-1)?.race.Results;
   const raceLaps = Number((sameCircuit ?? last).find((e) => e.position === '1')?.laps ?? 0);
-  const averageRank = averageFinishRanks(finishHistory(seasons, { year, round }, drivers.map((d) => d.driverId)));
+  const averageFinish = rollingAverageFinish(finishHistory(seasons, { year, round }, drivers.map((d) => d.driverId)));
   const iso = (s?: { date: string; time?: string }) => (s ? `${s.date}T${s.time ?? '00:00:00Z'}` : undefined);
   const sprint = !!race.Sprint || !!realSprint;
 
@@ -107,7 +108,7 @@ export function prepareWeekend(seasons: Season[], opts: ProjectOptions = {}): Pr
     input: {
       drivers,
       history,
-      ctx: { raceLaps, averageRank },
+      ctx: { raceLaps, averageFinish },
       sprint,
       knownQualifying: quali && Object.fromEntries(quali.map((e) => [e.Driver.driverId, Number(e.position)])),
       knownSprint: sprintDone && Object.fromEntries(sprintDone.map((e) => [e.Driver.driverId, Number(e.position)])),
@@ -119,6 +120,7 @@ export function prepareWeekend(seasons: Season[], opts: ProjectOptions = {}): Pr
       name: race.raceName,
       date: iso(race)!,
       lockdownStart: iso(race.SprintQualifying) ?? iso(race.Qualifying) ?? iso(race)!,
+      saturdayRace: isSaturdayRace(new Date(iso(race)!), Number(race.Circuit.Location?.long ?? 0)),
       sprint,
       qualifyingKnown: !!quali,
       sprintKnown: !!sprintDone,

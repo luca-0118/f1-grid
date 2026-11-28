@@ -125,7 +125,8 @@ describe('buildWeekend', () => {
   it('joins qualifying, race and history across seasons', () => {
     const { weekend, ctx } = buildWeekend([s2025, s2024], { year: 2025, round: 1 });
     expect(ctx.raceLaps).toBe(50);
-    expect(ctx.averageRank).toEqual({ b: 1, a: 2 });
+    // b: finishes 1 (2024) -> avg 1; a: 2 -> avg 2
+    expect(ctx.averageFinish).toEqual({ b: 1, a: 2 });
     expect(weekend[1]).toMatchObject({ driverId: 'b', qualifying: { position: 2 }, race: { position: 2, status: 'dnf', lapsCompleted: 10 } });
     expect(weekend[0]!.sprint).toBeUndefined();
   });

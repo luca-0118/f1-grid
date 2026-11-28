@@ -21,8 +21,8 @@ export interface DriverWeekend {
 export interface WeekendContext {
   /** Scheduled race distance in laps. */
   raceLaps: number;
-  /** Rank by 8-race average finish going into the race. Drivers with no history are absent. */
-  averageRank: Record<string, number>;
+  /** Each driver's 8-race average finish going into the race, rounded up. Drivers with no history are absent. */
+  averageFinish: Record<string, number>;
 }
 
 export interface DriverBreakdown {
@@ -60,9 +60,9 @@ export function overtakePoints(qualiPos: number | null, racePos: number, cfg = D
   return Math.max(0, qualiPos - racePos) * cfg.driver.overtakePerPosition;
 }
 
-export function improvementPoints(averageRank: number | undefined, racePos: number, cfg = DEFAULT_SCORING): number {
-  if (averageRank === undefined) return 0;
-  const gained = averageRank - racePos;
+export function improvementPoints(averageFinish: number | undefined, racePos: number, cfg = DEFAULT_SCORING): number {
+  if (averageFinish === undefined) return 0;
+  const gained = averageFinish - racePos;
   if (gained <= 0) return 0;
   const table = cfg.driver.improvement;
   return table[Math.min(gained, table.length - 1)]!;
@@ -107,7 +107,7 @@ export function scoreDrivers(
       const pos = d.race.position;
       race = linearPoints(cfg.driver.race, pos);
       overtake = overtakePoints(qualiPosition(d), pos, cfg);
-      improvement = improvementPoints(ctx.averageRank[d.driverId], pos, cfg);
+      improvement = improvementPoints(ctx.averageFinish[d.driverId], pos, cfg);
       completion = completionPoints(d.race.lapsCompleted, ctx.raceLaps, cfg);
 
       // Margin to the best-placed teammate, using the official finishing order (DNS/DSQ are placed at the back
@@ -139,22 +139,20 @@ export function scoreConstructors(weekend: DriverWeekend[], cfg: ScoringConfig =
 }
 
 /**
- * Rank drivers by their average finish over their last `window` races (chronological positions per driver).
- * Lower average = better rank; ties share the better rank. Drivers with no races get no rank.
+ * Each driver's own average finish over their last `window` races, rounded UP (GridRival: 2.5 -> 3, so finishing
+ * 2nd or better earns improvement points). Drivers with no races are absent.
+ * shortcut: GridRival backfills a new season with its "season start ranking"; we use the previous season's races
+ * instead (identical from race 9 on). Upgrade if the season start ranking becomes available.
  */
-export function averageFinishRanks(history: Record<string, number[]>, window = 8): Record<string, number> {
-  const avgs = Object.entries(history)
-    .filter(([, positions]) => positions.length > 0)
-    .map(([id, positions]) => {
-      const last = positions.slice(-window);
-      return [id, last.reduce((a, b) => a + b, 0) / last.length] as const;
-    })
-    .sort((a, b) => a[1] - b[1]);
-  const ranks: Record<string, number> = {};
-  avgs.forEach(([id, avg], i) => {
-    ranks[id] = i > 0 && avg === avgs[i - 1]![1] ? ranks[avgs[i - 1]![0]]! : i + 1;
-  });
-  return ranks;
+export function rollingAverageFinish(history: Record<string, number[]>, window = 8): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [id, positions] of Object.entries(history)) {
+    if (!positions.length) continue;
+    const last = positions.slice(-window);
+    // Round to 1e-9 first so 2.0000000001 float noise can't push an exact average up a place.
+    out[id] = Math.ceil(Math.round((last.reduce((a, b) => a + b, 0) / last.length) * 1e9) / 1e9);
+  }
+  return out;
 }
 
 export interface Team {
