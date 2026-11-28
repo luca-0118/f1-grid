@@ -17,6 +17,7 @@ Cross-platform app (Expo: iOS, Android, web) that picks the best GridRival Contr
 - **Backend is GitHub Actions, not Supabase.** The user has no free Supabase slot left. A scheduled GitHub Action runs the engine after each session and publishes projections as JSON the app fetches. Salaries and team stay on the device. The lockdown reminder is scheduled on the device (GitHub cron drifts). Oracle Cloud (free tier) is the fallback if a DB or exact timing is needed. Keep the engine independent of the backend.
 - GridRival has no public API: no scraping. Use a manual salary screen + paste importer, and show estimated salaries until real ones are entered.
 - Constructor sprint points: config flag, default **off**.
+- OpenF1 refuses ALL anonymous requests (401) while a live F1 session runs. OpenF1 is optional: failed fetches fall back to the last cached copy (`cache.ts`), else the run continues without practice/mapping. Root `.gitignore` uses `/data/` (a bare `data/` once hid `packages/data` and the app snapshots from git).
 
 ## Status
 - Phase 1 (setup): done.
@@ -28,7 +29,7 @@ Cross-platform app (Expo: iOS, Android, web) that picks the best GridRival Contr
 - Phase 7 (backtest): done. `npm run backtest -w @gridrival/data`: tunes on last season, evaluates the shipped defaults on this season (2026: driver MAE ~23.6 vs naive 32.3, Spearman 0.61, team 931 vs hindsight best 1105 = 84%). Tuning gain was noise, so defaults are kept and the grid is only reported. Backtest screen reads it.
 - Phase 8 (automation): done. `.github/workflows/projections.yml` (cron every 2 h Fri–Sun, daily Mon–Thu, backtest Mondays; caches `data/`; builds web with `EXPO_BASE_URL`/`EXPO_PUBLIC_DATA_URL`; deploys to Pages). App fetches `${EXPO_PUBLIC_DATA_URL}/projections.json` + backtest, validates shape, keeps the newest of bundled/cached/live. `src/lockdown.tsx`: countdown banner on Best Team + local notification N hours before lockdown (native only; Settings). No server push (no DB for tokens).
 - Phase 9 (polish): done. Offline = bundled snapshot + last download in AsyncStorage. Original icon (leaderboard bars) in `assets/`. `app.config.js` sets the Pages base URL. `eas.json` (preview APK / production) has a placeholder `EXPO_PUBLIC_DATA_URL`. Not yet pushed or built: needs the user's GitHub repo and Expo account.
-- Nothing committed to git yet; no git remote.
+- iPhone: sideloaded (user choice). `.github/workflows/ios-sideload.yml` (manual) builds an unsigned .ipa on macos-latest (prebuild, push entitlement removed, xcodebuild without signing); user installs with Sideloadly. Bundle id / package `com.luca0118.gridrival`. Repo: github.com/luca-0118/f1-grid (user chose to make it public for free Pages), data URL https://luca-0118.github.io/f1-grid. The user commits and pushes themselves.
 
 ## Phase 2 choices awaiting user confirmation
 1. Salary change "rounded down" = toward zero (−0.15 → −0.1).
@@ -50,6 +51,5 @@ Cross-platform app (Expo: iOS, Android, web) that picks the best GridRival Contr
 5. Each race weekend (incl. sprint) is one salary event.
 
 ## Info needed from the user (they will provide it)
-- GitHub repo (user/name) → fill `EXPO_PUBLIC_DATA_URL` in `apps/mobile/eas.json`, push, enable Pages (Source: GitHub Actions), run the workflow once.
-- Expo account for EAS builds; iOS bundle id / Android package name; Apple/Google developer accounts for store builds.
+- Confirm repo is public + Pages enabled (Source: GitHub Actions), then the first Projections and iOS runs.
 - Answers to the Phase 2 and Phase 5 choices above, and the GridRival lockdown start on sprint weekends (assumed: sprint qualifying).

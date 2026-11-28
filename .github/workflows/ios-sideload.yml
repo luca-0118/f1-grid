@@ -14,8 +14,8 @@ jobs:
       # Inlined into the JS bundle at build time; where the app downloads projections from.
       EXPO_PUBLIC_DATA_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -34,11 +34,22 @@ jobs:
       - name: Build (unsigned, Release)
         working-directory: apps/mobile/ios
         run: |
-          set -o pipefail
           WS=$(ls -d *.xcworkspace | head -1)
-          xcodebuild -workspace "$WS" -scheme "${WS%.xcworkspace}" -configuration Release \
+          if ! xcodebuild -workspace "$WS" -scheme "${WS%.xcworkspace}" -configuration Release \
             -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" | tail -40
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" > xcodebuild.log 2>&1; then
+            # Surface compiler errors as annotations (readable without downloading the log).
+            grep -E "error:|fatal error|BUILD FAILED" xcodebuild.log | sort -u | head -30 | while IFS= read -r line; do echo "::error::${line:0:600}"; done
+            tail -80 xcodebuild.log
+            exit 1
+          fi
+          tail -20 xcodebuild.log
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: xcodebuild-log
+          path: apps/mobile/ios/xcodebuild.log
 
       - name: Package .ipa
         working-directory: apps/mobile/ios

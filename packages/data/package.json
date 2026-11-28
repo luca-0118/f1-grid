@@ -1,0 +1,24 @@
+{
+  "name": "@gridrival/data",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "sync": "node src/sync.ts",
+    "breakdown": "node src/breakdown.ts",
+    "project": "node src/project.ts",
+    "backtest": "node src/backtest.ts"
+  },
+  "dependencies": {
+    "@gridrival/engine": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

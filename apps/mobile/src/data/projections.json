@@ -1,0 +1,734 @@
+{
+ "generatedAt": "2026-11-28T18:45:15.328Z",
+ "race": {
+  "year": 2026,
+  "round": 22,
+  "name": "Qatar Grand Prix",
+  "date": "2026-11-29T16:00:00Z",
+  "lockdownStart": "2026-11-28T18:00:00Z",
+  "sprint": false,
+  "qualifyingKnown": false,
+  "sprintKnown": false,
+  "practiceUsed": []
+ },
+ "iterations": 5000,
+ "names": {
+  "max_verstappen": {
+   "code": "VER",
+   "name": "Max Verstappen"
+  },
+  "red_bull": {
+   "code": "RED",
+   "name": "Red Bull"
+  },
+  "norris": {
+   "code": "NOR",
+   "name": "Lando Norris"
+  },
+  "mclaren": {
+   "code": "MCL",
+   "name": "McLaren"
+  },
+  "piastri": {
+   "code": "PIA",
+   "name": "Oscar Piastri"
+  },
+  "antonelli": {
+   "code": "ANT",
+   "name": "Andrea Kimi Antonelli"
+  },
+  "mercedes": {
+   "code": "MER",
+   "name": "Mercedes"
+  },
+  "gasly": {
+   "code": "GAS",
+   "name": "Pierre Gasly"
+  },
+  "alpine": {
+   "code": "ALP",
+   "name": "Alpine F1 Team"
+  },
+  "colapinto": {
+   "code": "COL",
+   "name": "Franco Colapinto"
+  },
+  "hamilton": {
+   "code": "HAM",
+   "name": "Lewis Hamilton"
+  },
+  "ferrari": {
+   "code": "FER",
+   "name": "Ferrari"
+  },
+  "sainz": {
+   "code": "SAI",
+   "name": "Carlos Sainz"
+  },
+  "williams": {
+   "code": "WIL",
+   "name": "Williams"
+  },
+  "russell": {
+   "code": "RUS",
+   "name": "George Russell"
+  },
+  "leclerc": {
+   "code": "LEC",
+   "name": "Charles Leclerc"
+  },
+  "hulkenberg": {
+   "code": "HUL",
+   "name": "Nico Hülkenberg"
+  },
+  "audi": {
+   "code": "AUD",
+   "name": "Audi"
+  },
+  "bortoleto": {
+   "code": "BOR",
+   "name": "Gabriel Bortoleto"
+  },
+  "bearman": {
+   "code": "BEA",
+   "name": "Oliver Bearman"
+  },
+  "haas": {
+   "code": "HAA",
+   "name": "Haas F1 Team"
+  },
+  "lawson": {
+   "code": "LAW",
+   "name": "Liam Lawson"
+  },
+  "rb": {
+   "code": "RB ",
+   "name": "RB F1 Team"
+  },
+  "hadjar": {
+   "code": "HAD",
+   "name": "Isack Hadjar"
+  },
+  "rafael_camara": {
+   "code": "CAM",
+   "name": "Rafael Camara"
+  },
+  "stroll": {
+   "code": "STR",
+   "name": "Lance Stroll"
+  },
+  "aston_martin": {
+   "code": "AST",
+   "name": "Aston Martin"
+  },
+  "bottas": {
+   "code": "BOT",
+   "name": "Valtteri Bottas"
+  },
+  "cadillac": {
+   "code": "CAD",
+   "name": "Cadillac F1 Team"
+  },
+  "alonso": {
+   "code": "ALO",
+   "name": "Fernando Alonso"
+  },
+  "arvid_lindblad": {
+   "code": "LIN",
+   "name": "Arvid Lindblad"
+  },
+  "perez": {
+   "code": "PER",
+   "name": "Sergio Pérez"
+  },
+  "albon": {
+   "code": "ALB",
+   "name": "Alexander Albon"
+  }
+ },
+ "estimatedSalaries": {
+  "drivers": {
+   "russell": 23.3,
+   "antonelli": 28.1,
+   "leclerc": 23.9,
+   "gasly": 14.7,
+   "norris": 27,
+   "bortoleto": 10.3,
+   "hamilton": 24,
+   "bearman": 9.7,
+   "arvid_lindblad": 11.8,
+   "colapinto": 12.3,
+   "ocon": 10.7,
+   "albon": 6.4,
+   "lawson": 19.1,
+   "max_verstappen": 31.2,
+   "perez": 4,
+   "hadjar": 20.5,
+   "sainz": 9.5,
+   "alonso": 5.8,
+   "stroll": 3.8,
+   "bottas": 2.4,
+   "piastri": 21.9,
+   "hulkenberg": 16,
+   "tsunoda": 14.9,
+   "ryo_hirakawa": 17.7,
+   "rafael_camara": 3.6
+  },
+  "constructors": {
+   "mercedes": 26.8,
+   "ferrari": 24.5,
+   "rb": 16.4,
+   "haas": 9.3,
+   "alpine": 15.3,
+   "mclaren": 25.5,
+   "red_bull": 25,
+   "williams": 9.1,
+   "audi": 15.4,
+   "cadillac": 4.8,
+   "aston_martin": 6.9
+  }
+ },
+ "drivers": [
+  {
+   "id": "antonelli",
+   "mean": 153.98,
+   "p10": 134,
+   "p90": 169,
+   "breakdown": {
+    "qualifying": 44.98,
+    "race": 90.96,
+    "sprint": 0,
+    "overtake": 3.01,
+    "improvement": 0,
+    "teammate": 3.09,
+    "completion": 11.94
+   },
+   "constructorId": "mercedes",
+   "qualiPos": 3.51,
+   "racePos": 4.01,
+   "dnfRate": 0.01
+  },
+  {
+   "id": "russell",
+   "mean": 148.57,
+   "p10": 119,
+   "p90": 178,
+   "breakdown": {
+    "qualifying": 44.94,
+    "race": 84.06,
+    "sprint": 0,
+    "overtake": 1.66,
+    "improvement": 5.17,
+    "teammate": 1.22,
+    "completion": 11.52
+   },
+   "constructorId": "mercedes",
+   "qualiPos": 3.53,
+   "racePos": 6.31,
+   "dnfRate": 0.07
+  },
+  {
+   "id": "max_verstappen",
+   "mean": 146.28,
+   "p10": 99,
+   "p90": 170,
+   "breakdown": {
+    "qualifying": 42.36,
+    "race": 84.98,
+    "sprint": 0,
+    "overtake": 4.55,
+    "improvement": 0,
+    "teammate": 3.25,
+    "completion": 11.14
+   },
+   "constructorId": "red_bull",
+   "qualiPos": 4.82,
+   "racePos": 6.01,
+   "dnfRate": 0.13
+  },
+  {
+   "id": "norris",
+   "mean": 146.09,
+   "p10": 98,
+   "p90": 173,
+   "breakdown": {
+    "qualifying": 43.89,
+    "race": 83.84,
+    "sprint": 0,
+    "overtake": 3.05,
+    "improvement": 0.93,
+    "teammate": 3.32,
+    "completion": 11.06
+   },
+   "constructorId": "mclaren",
+   "qualiPos": 4.06,
+   "racePos": 6.39,
+   "dnfRate": 0.13
+  },
+  {
+   "id": "hamilton",
+   "mean": 144.5,
+   "p10": 112,
+   "p90": 176,
+   "breakdown": {
+    "qualifying": 40.69,
+    "race": 83.22,
+    "sprint": 0,
+    "overtake": 4.22,
+    "improvement": 2.16,
+    "teammate": 2.77,
+    "completion": 11.44
+   },
+   "constructorId": "ferrari",
+   "qualiPos": 5.65,
+   "racePos": 6.59,
+   "dnfRate": 0.07
+  },
+  {
+   "id": "leclerc",
+   "mean": 141.38,
+   "p10": 97,
+   "p90": 169,
+   "breakdown": {
+    "qualifying": 42.88,
+    "race": 81.76,
+    "sprint": 0,
+    "overtake": 2.96,
+    "improvement": 0.22,
+    "teammate": 2.46,
+    "completion": 11.1
+   },
+   "constructorId": "ferrari",
+   "qualiPos": 4.56,
+   "racePos": 7.08,
+   "dnfRate": 0.13
+  },
+  {
+   "id": "piastri",
+   "mean": 138.69,
+   "p10": 106,
+   "p90": 172,
+   "breakdown": {
+    "qualifying": 37.86,
+    "race": 80.05,
+    "sprint": 0,
+    "overtake": 4.91,
+    "improvement": 2.24,
+    "teammate": 2.15,
+    "completion": 11.47
+   },
+   "constructorId": "mclaren",
+   "qualiPos": 7.07,
+   "racePos": 7.65,
+   "dnfRate": 0.07
+  },
+  {
+   "id": "hadjar",
+   "mean": 138.04,
+   "p10": 113,
+   "p90": 165,
+   "breakdown": {
+    "qualifying": 37.9,
+    "race": 81.06,
+    "sprint": 0,
+    "overtake": 4.58,
+    "improvement": 0.65,
+    "teammate": 1.93,
+    "completion": 11.93
+   },
+   "constructorId": "red_bull",
+   "qualiPos": 7.05,
+   "racePos": 7.31,
+   "dnfRate": 0.01
+  },
+  {
+   "id": "lawson",
+   "mean": 130.47,
+   "p10": 100,
+   "p90": 167,
+   "breakdown": {
+    "qualifying": 30.72,
+    "race": 75.01,
+    "sprint": 0,
+    "overtake": 7.32,
+    "improvement": 2.29,
+    "teammate": 3.22,
+    "completion": 11.92
+   },
+   "constructorId": "rb",
+   "qualiPos": 10.64,
+   "racePos": 9.33,
+   "dnfRate": 0.01
+  },
+  {
+   "id": "gasly",
+   "mean": 125.97,
+   "p10": 90,
+   "p90": 169,
+   "breakdown": {
+    "qualifying": 30.68,
+    "race": 70.25,
+    "sprint": 0,
+    "overtake": 5.14,
+    "improvement": 4.76,
+    "teammate": 3.61,
+    "completion": 11.53
+   },
+   "constructorId": "alpine",
+   "qualiPos": 10.66,
+   "racePos": 10.92,
+   "dnfRate": 0.07
+  },
+  {
+   "id": "arvid_lindblad",
+   "mean": 122.09,
+   "p10": 83,
+   "p90": 163,
+   "breakdown": {
+    "qualifying": 31.09,
+    "race": 69.47,
+    "sprint": 0,
+    "overtake": 5.11,
+    "improvement": 3.55,
+    "teammate": 1.74,
+    "completion": 11.14
+   },
+   "constructorId": "rb",
+   "qualiPos": 10.46,
+   "racePos": 11.18,
+   "dnfRate": 0.13
+  },
+  {
+   "id": "hulkenberg",
+   "mean": 116.97,
+   "p10": 80,
+   "p90": 156,
+   "breakdown": {
+    "qualifying": 27.79,
+    "race": 66.99,
+    "sprint": 0,
+    "overtake": 6.31,
+    "improvement": 1.73,
+    "teammate": 3.05,
+    "completion": 11.11
+   },
+   "constructorId": "audi",
+   "qualiPos": 12.11,
+   "racePos": 12,
+   "dnfRate": 0.13
+  },
+  {
+   "id": "colapinto",
+   "mean": 110.48,
+   "p10": 72,
+   "p90": 156,
+   "breakdown": {
+    "qualifying": 24.94,
+    "race": 63.08,
+    "sprint": 0,
+    "overtake": 6.62,
+    "improvement": 3.54,
+    "teammate": 1.64,
+    "completion": 10.65
+   },
+   "constructorId": "alpine",
+   "qualiPos": 13.53,
+   "racePos": 13.31,
+   "dnfRate": 0.19
+  },
+  {
+   "id": "bortoleto",
+   "mean": 110.2,
+   "p10": 79,
+   "p90": 149,
+   "breakdown": {
+    "qualifying": 22.05,
+    "race": 63.03,
+    "sprint": 0,
+    "overtake": 8.07,
+    "improvement": 3.61,
+    "teammate": 1.91,
+    "completion": 11.53
+   },
+   "constructorId": "audi",
+   "qualiPos": 14.97,
+   "racePos": 13.32,
+   "dnfRate": 0.07
+  },
+  {
+   "id": "rafael_camara",
+   "mean": 109.28,
+   "p10": 78,
+   "p90": 154,
+   "breakdown": {
+    "qualifying": 22.18,
+    "race": 58.87,
+    "sprint": 0,
+    "overtake": 5.07,
+    "improvement": 9.12,
+    "teammate": 2.39,
+    "completion": 11.64
+   },
+   "constructorId": "haas",
+   "qualiPos": 14.91,
+   "racePos": 14.71,
+   "dnfRate": 0.05
+  },
+  {
+   "id": "sainz",
+   "mean": 104.23,
+   "p10": 73,
+   "p90": 142,
+   "breakdown": {
+    "qualifying": 21,
+    "race": 59.64,
+    "sprint": 0,
+    "overtake": 7.01,
+    "improvement": 2.45,
+    "teammate": 3.01,
+    "completion": 11.12
+   },
+   "constructorId": "williams",
+   "qualiPos": 15.5,
+   "racePos": 14.46,
+   "dnfRate": 0.13
+  },
+  {
+   "id": "bearman",
+   "mean": 101.69,
+   "p10": 65,
+   "p90": 147,
+   "breakdown": {
+    "qualifying": 20.88,
+    "race": 57.65,
+    "sprint": 0,
+    "overtake": 6.39,
+    "improvement": 4.37,
+    "teammate": 2.07,
+    "completion": 10.33
+   },
+   "constructorId": "haas",
+   "qualiPos": 15.56,
+   "racePos": 15.12,
+   "dnfRate": 0.24
+  },
+  {
+   "id": "alonso",
+   "mean": 96.88,
+   "p10": 62,
+   "p90": 138,
+   "breakdown": {
+    "qualifying": 17.9,
+    "race": 54.72,
+    "sprint": 0,
+    "overtake": 6.82,
+    "improvement": 3.78,
+    "teammate": 3.42,
+    "completion": 10.25
+   },
+   "constructorId": "aston_martin",
+   "qualiPos": 17.05,
+   "racePos": 16.09,
+   "dnfRate": 0.24
+  },
+  {
+   "id": "albon",
+   "mean": 96.22,
+   "p10": 62,
+   "p90": 141,
+   "breakdown": {
+    "qualifying": 18.23,
+    "race": 54.59,
+    "sprint": 0,
+    "overtake": 6.49,
+    "improvement": 5.22,
+    "teammate": 1.56,
+    "completion": 10.14
+   },
+   "constructorId": "williams",
+   "qualiPos": 16.89,
+   "racePos": 16.14,
+   "dnfRate": 0.26
+  },
+  {
+   "id": "perez",
+   "mean": 86.33,
+   "p10": 55,
+   "p90": 122,
+   "breakdown": {
+    "qualifying": 11.5,
+    "race": 50.24,
+    "sprint": 0,
+    "overtake": 9.11,
+    "improvement": 3.33,
+    "teammate": 2.23,
+    "completion": 9.92
+   },
+   "constructorId": "cadillac",
+   "qualiPos": 20.25,
+   "racePos": 17.59,
+   "dnfRate": 0.3
+  },
+  {
+   "id": "bottas",
+   "mean": 81,
+   "p10": 50,
+   "p90": 120,
+   "breakdown": {
+    "qualifying": 10.74,
+    "race": 47.14,
+    "sprint": 0,
+    "overtake": 7.23,
+    "improvement": 6.22,
+    "teammate": 1.28,
+    "completion": 8.39
+   },
+   "constructorId": "cadillac",
+   "qualiPos": 20.63,
+   "racePos": 18.62,
+   "dnfRate": 0.51
+  },
+  {
+   "id": "stroll",
+   "mean": 77.16,
+   "p10": 51,
+   "p90": 121,
+   "breakdown": {
+    "qualifying": 12.81,
+    "race": 46.39,
+    "sprint": 0,
+    "overtake": 5.32,
+    "improvement": 4.36,
+    "teammate": 0.98,
+    "completion": 7.31
+   },
+   "constructorId": "aston_martin",
+   "qualiPos": 19.6,
+   "racePos": 18.87,
+   "dnfRate": 0.66
+  }
+ ],
+ "constructors": [
+  {
+   "id": "mercedes",
+   "mean": 158.31,
+   "p10": 141,
+   "p90": 171,
+   "breakdown": {
+    "qualifying": 54.96,
+    "race": 103.35,
+    "sprint": 0
+   }
+  },
+  {
+   "id": "ferrari",
+   "mean": 148.44,
+   "p10": 125,
+   "p90": 166,
+   "breakdown": {
+    "qualifying": 51.79,
+    "race": 96.65,
+    "sprint": 0
+   }
+  },
+  {
+   "id": "red_bull",
+   "mean": 147.49,
+   "p10": 125,
+   "p90": 165,
+   "breakdown": {
+    "qualifying": 50.13,
+    "race": 97.36,
+    "sprint": 0
+   }
+  },
+  {
+   "id": "mclaren",
+   "mean": 146.81,
+   "p10": 123,
+   "p90": 165,
+   "breakdown": {
+    "qualifying": 50.88,
+    "race": 95.93,
+    "sprint": 0
+   }
+  },
+  {
+   "id": "rb",
+   "mean": 123.88,
+   "p10": 104,
+   "p90": 142,
+   "breakdown": {
+    "qualifying": 40.9,
+    "race": 82.98,
+    "sprint": 0
+   }
+  },
+  {
+   "id": "alpine",
+   "mean": 113.37,
+   "p10": 94,
+   "p90": 133,
+   "breakdown": {
+    "qualifying": 37.81,
+    "race": 75.55,
+    "sprint": 0
+   }
+  },
+  {
+   "id": "audi",
+   "mean": 108.26,
+   "p10": 90,
+   "p90": 127,
+   "breakdown": {
+    "qualifying": 34.92,
+    "race": 73.34,
+    "sprint": 0
+   }
+  },
+  {
+   "id": "haas",
+   "mean": 95.88,
+   "p10": 80,
+   "p90": 113,
+   "breakdown": {
+    "qualifying": 31.53,
+    "race": 64.35,
+    "sprint": 0
+   }
+  },
+  {
+   "id": "williams",
+   "mean": 92.43,
+   "p10": 76,
+   "p90": 109,
+   "breakdown": {
+    "qualifying": 29.61,
+    "race": 62.82,
+    "sprint": 0
+   }
+  },
+  {
+   "id": "aston_martin",
+   "mean": 79.43,
+   "p10": 66,
+   "p90": 94,
+   "breakdown": {
+    "qualifying": 25.35,
+    "race": 54.07,
+    "sprint": 0
+   }
+  },
+  {
+   "id": "cadillac",
+   "mean": 72.7,
+   "p10": 63,
+   "p90": 85,
+   "breakdown": {
+    "qualifying": 21.12,
+    "race": 51.59,
+    "sprint": 0
+   }
+  }
+ ]
+}

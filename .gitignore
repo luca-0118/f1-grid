@@ -14,4 +14,4 @@ supabase/.temp/
 supabase/.branches/
 
 # produced by packages/data sync (published by GitHub Actions later)
-data/
+/data/
