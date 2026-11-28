@@ -30,6 +30,7 @@ Cross-platform app (Expo: iOS, Android, web) that picks the best GridRival Contr
 - Phase 8 (automation): done. `.github/workflows/projections.yml` (cron every 2 h Fri–Sun, daily Mon–Thu, backtest Mondays; caches `data/`; builds web with `EXPO_BASE_URL`/`EXPO_PUBLIC_DATA_URL`; deploys to Pages). App fetches `${EXPO_PUBLIC_DATA_URL}/projections.json` + backtest, validates shape, keeps the newest of bundled/cached/live. `src/lockdown.tsx`: countdown banner on Best Team + local notification N hours before lockdown (native only; Settings). No server push (no DB for tokens).
 - Phase 9 (polish): done. Offline = bundled snapshot + last download in AsyncStorage. Original icon (leaderboard bars) in `assets/`. `app.config.js` sets the Pages base URL. `eas.json` (preview APK / production) has a placeholder `EXPO_PUBLIC_DATA_URL`. Not yet pushed or built: needs the user's GitHub repo and Expo account.
 - User uses the web app on PC for now (https://luca-0118.github.io/f1-grid/); the iPhone sideload build works but is parked.
+- Salaries auto-update: the user pastes real salaries once; `salariesAsOf` records the race, `projections.salaryEvents` (per-race fantasy points + finish) lets the app `rollForward` them with GridRival's formula after every race (Las Vegas check: 31/33 exact; newcomers like Câmara drift a little).
 - iPhone: sideloaded (user choice). `.github/workflows/ios-sideload.yml` (manual) builds an unsigned .ipa on macos-latest (prebuild, push entitlement removed, xcodebuild without signing); user installs with Sideloadly. Bundle id / package `com.luca0118.gridrival`. Repo: github.com/luca-0118/f1-grid (user chose to make it public for free Pages), data URL https://luca-0118.github.io/f1-grid. The user commits and pushes themselves.
 
 ## GridRival rules (checked against gridrival.freshdesk.com, 28 Nov 2026)
@@ -46,4 +47,4 @@ Still assumptions:
 
 ## Info needed from the user (they will provide it)
 - Confirm repo is public + Pages enabled (Source: GitHub Actions), then the first Projections and iOS runs.
-- Nothing blocking. Optional: salary list after each race to keep validating.
+- Nothing blocking. Entered salaries auto-update (see Status); a fresh paste now and then corrects drift.

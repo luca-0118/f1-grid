@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyEvent, defaultSalary, rankByPoints, replaySalaries, salaryChange } from './salary.ts';
+import { applyEvent, defaultSalary, rankByPoints, replaySalaries, rollForward, salaryChange } from './salary.ts';
 
 describe('rankByPoints', () => {
   it('ranks highest points first; ties without a tie-break share the better rank', () =>
@@ -58,4 +58,13 @@ describe('estimated salaries by replaying the season', () => {
   it('an element joining mid-season starts from its rank default', () => {
     expect(applyEvent({ a: 20 }, { a: 1, rookie: 50 }, 'driver').rookie).toBe(34.0);
   });
+});
+
+describe('rollForward (auto-updating entered salaries)', () => {
+  it('applies each race in order, drivers and constructors, and adds nobody new', () => {
+    // Verstappen £32.2M wins a race (rank 1, default 34.0): +0.45 -> +0.4 = 32.6, as GridRival did after Las Vegas.
+    const events = [{ round: 21, drivers: { max_verstappen: 175, other: 100 }, constructors: { mclaren: 165, x: 10 }, finish: { max_verstappen: 1, other: 2 } }];
+    expect(rollForward({ max_verstappen: 32.2, mclaren: 24.5 }, events)).toEqual({ max_verstappen: 32.6, mclaren: 25.8 });
+  });
+  it('no races since entry = unchanged', () => expect(rollForward({ a: 10 }, [])).toEqual({ a: 10 }));
 });

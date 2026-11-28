@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { BacktestFile, Contract, ProjectionsFile } from '@gridrival/engine';
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { rollForward, type BacktestFile, type Contract, type ProjectionsFile } from '@gridrival/engine';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import backtestSnapshot from '@/data/backtest.json';
 import projectionsSnapshot from '@/data/projections.json';
 
@@ -13,6 +13,8 @@ export const DATA_URL = process.env.EXPO_PUBLIC_DATA_URL ?? '';
 export interface Saved {
   /** Real GridRival salaries the user entered (£M); estimates fill the gaps. */
   salaries: Record<string, number>;
+  /** The race the entered salaries were valid for; later results roll them forward with GridRival's formula. */
+  salariesAsOf?: { year: number; round: number };
   teamValue: number;
   contracts: Contract[];
   reminder: { enabled: boolean; hoursBefore: number };
@@ -37,6 +39,7 @@ export function sanitize(raw: unknown): Saved {
   const r = (raw ?? {}) as Partial<Saved>;
   return {
     salaries: Object.fromEntries(Object.entries(r.salaries ?? {}).filter(([, v]) => num(v) && v > 0)),
+    salariesAsOf: num(r.salariesAsOf?.year) && num(r.salariesAsOf?.round) ? { year: r.salariesAsOf.year, round: r.salariesAsOf.round } : undefined,
     teamValue: num(r.teamValue) && r.teamValue > 0 ? r.teamValue : EMPTY.teamValue,
     contracts: Array.isArray(r.contracts)
       ? r.contracts.filter((c) => typeof c?.elementId === 'string' && num(c.signedSalary) && num(c.racesLeft))
@@ -61,7 +64,10 @@ export function isProjections(x: unknown): x is ProjectionsFile {
     Array.isArray(p.constructors) &&
     p.constructors.every((c) => typeof c?.id === 'string' && num(c.mean)) &&
     typeof p.names === 'object' &&
-    typeof p.estimatedSalaries?.drivers === 'object'
+    typeof p.estimatedSalaries?.drivers === 'object' &&
+    (p.salaryEvents === undefined ||
+      (Array.isArray(p.salaryEvents) &&
+        p.salaryEvents.every((e) => num(e?.round) && typeof e.drivers === 'object' && typeof e.constructors === 'object')))
   );
 }
 
@@ -72,6 +78,8 @@ export function isBacktest(x: unknown): x is BacktestFile {
 
 type Store = Saved &
   Data & {
+    /** Races the entered salaries were automatically updated through. */
+    salariesRolled: number;
     loaded: boolean;
     refreshing: boolean;
     update: (patch: Partial<Saved>) => void;
@@ -80,7 +88,8 @@ type Store = Saved &
 const Ctx = createContext<Store | null>(null);
 
 const BUNDLED: Data = {
-  projections: projectionsSnapshot as ProjectionsFile,
+  // JSON imports get literal types; the file is produced by our own script, so a plain cast is enough.
+  projections: projectionsSnapshot as unknown as ProjectionsFile,
   backtest: backtestSnapshot as BacktestFile,
   source: 'bundled',
 };
@@ -127,8 +136,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     (async () => {
       try {
         const [saved, cached] = await Promise.all([AsyncStorage.getItem(KEY), AsyncStorage.getItem(DATA_KEY)]);
-        if (saved) setState(sanitize(JSON.parse(saved)));
         const c = cached ? JSON.parse(cached) : undefined;
+        if (saved) {
+          const s = sanitize(JSON.parse(saved));
+          // Salaries saved before auto-updating existed: assume they were for the race shown then.
+          const shown: ProjectionsFile = isProjections(c?.projections) ? c.projections : BUNDLED.projections;
+          if (Object.keys(s.salaries).length && !s.salariesAsOf) s.salariesAsOf = { year: shown.race.year, round: shown.race.round };
+          setState(s);
+        }
         if (isProjections(c?.projections))
           setData((prev) => {
             const projections = newer(prev.projections, c.projections);
@@ -146,14 +161,27 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     })();
   }, [refresh]);
 
+  const { projections } = data;
+  // Entered salaries, brought forward through every race that has run since they were entered.
+  const rolled = useMemo(() => {
+    const asOf = state.salariesAsOf;
+    const events = asOf && asOf.year === projections.race.year ? (projections.salaryEvents ?? []).filter((e) => e.round >= asOf.round) : [];
+    return { salaries: events.length ? rollForward(state.salaries, events) : state.salaries, count: events.length };
+  }, [state.salaries, state.salariesAsOf, projections]);
+
   const update = (patch: Partial<Saved>) =>
     setState((prev) => {
-      const next = { ...prev, ...patch };
+      // Screens edit the rolled-forward salaries, so those become the new base for the race now shown.
+      const next = { ...prev, ...patch, ...('salaries' in patch ? { salariesAsOf: { year: projections.race.year, round: projections.race.round } } : {}) };
       AsyncStorage.setItem(KEY, JSON.stringify(next)).catch(() => {});
       return next;
     });
 
-  return <Ctx.Provider value={{ ...state, ...data, loaded, refreshing, update, refresh }}>{children}</Ctx.Provider>;
+  return (
+    <Ctx.Provider value={{ ...state, ...data, salaries: rolled.salaries, salariesRolled: rolled.count, loaded, refreshing, update, refresh }}>
+      {children}
+    </Ctx.Provider>
+  );
 }
 
 export function useStore(): Store {

@@ -15,6 +15,7 @@ import {
   type PredictInput,
   type PredictionConfig,
   type ProjectionsFile,
+  type SalaryEvent,
 } from '@gridrival/engine';
 import { createClient } from './http.ts';
 import type { JEntry, JRace, Season } from './jolpica.ts';
@@ -28,19 +29,27 @@ import { buildWeekend, finishHistory, racesBefore, type RaceRef } from './weeken
  * shortcut: the first race seeds salaries from rank, not GridRival's real opening prices; real ones replace these.
  */
 export function estimateSalaries(seasons: Season[], year: number, beforeRound = Infinity): ProjectionsFile['estimatedSalaries'] {
-  const season = seasons.find((s) => s.year === year)!;
-  const scored = season.results.filter((r) => Number(r.round) < beforeRound).map((r) => {
-    const { weekend, ctx } = buildWeekend(seasons, { year, round: Number(r.round) });
-    return {
-      drivers: Object.fromEntries(scoreDrivers(weekend, ctx).map((b) => [b.driverId, b.total])),
-      constructors: Object.fromEntries(scoreConstructors(weekend).map((c) => [c.constructorId, c.total])),
-      finish: Object.fromEntries(weekend.map((d) => [d.driverId, d.race.position ?? weekend.length + 1])),
-    };
-  });
+  const scored = seasonEvents(seasons, year, beforeRound);
   return {
     drivers: replaySalaries(scored.map((s) => s.drivers), 'driver', undefined, scored.map((s) => s.finish)),
     constructors: replaySalaries(scored.map((s) => s.constructors), 'constructor'),
   };
+}
+
+/** Fantasy points of every finished race of `year` before `beforeRound`: the inputs of GridRival's salary updates. */
+export function seasonEvents(seasons: Season[], year: number, beforeRound = Infinity): SalaryEvent[] {
+  const season = seasons.find((s) => s.year === year)!;
+  return season.results
+    .filter((r) => Number(r.round) < beforeRound)
+    .map((r) => {
+      const { weekend, ctx } = buildWeekend(seasons, { year, round: Number(r.round) });
+      return {
+        round: Number(r.round),
+        drivers: Object.fromEntries(scoreDrivers(weekend, ctx).map((b) => [b.driverId, b.total])),
+        constructors: Object.fromEntries(scoreConstructors(weekend).map((c) => [c.constructorId, c.total])),
+        finish: Object.fromEntries(weekend.map((d) => [d.driverId, d.race.position ?? weekend.length + 1])),
+      };
+    });
 }
 
 /** First scheduled race of the latest season without results. */
@@ -146,6 +155,7 @@ export function buildProjections(seasons: Season[], opts: ProjectOptions = {}): 
     iterations: cfg.iterations,
     names,
     estimatedSalaries: estimateSalaries(seasons, meta.year, meta.round),
+    salaryEvents: seasonEvents(seasons, meta.year, meta.round),
     ...out,
   };
 }

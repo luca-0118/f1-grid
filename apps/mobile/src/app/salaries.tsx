@@ -6,7 +6,7 @@ import { useNames, useStore } from '@/store';
 import { colors } from '@/theme';
 
 export default function Salaries() {
-  const { salaries, update, projections } = useStore();
+  const { salaries, update, projections, salariesRolled } = useStore();
   const { codeOf, nameOf, salaryOf } = useNames();
   const elements = [
     ...projections.drivers.map((d) => ({ id: d.id, kind: 'driver' as const, code: codeOf(d.id), name: nameOf(d.id) })),
@@ -30,6 +30,11 @@ export default function Salaries() {
         <Text style={ui.title}>GRIDRIVAL SALARIES</Text>
         <Text style={ui.muted}>
           {entered}/{elements.length} entered. Empty fields use the estimate (grey), replayed from this season&apos;s results.
+        </Text>
+        <Text style={ui.muted}>
+          Entered salaries update themselves after every race with GridRival&apos;s salary formula
+          {salariesRolled > 0 ? ` (updated through ${salariesRolled} race${salariesRolled > 1 ? 's' : ''} so far)` : ''}. Paste a fresh list
+          now and then to correct any drift.
         </Text>
       </Panel>
 

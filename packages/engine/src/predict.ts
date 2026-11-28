@@ -1,5 +1,6 @@
 import { DEFAULT_PREDICTION, DEFAULT_SCORING, type PredictionConfig, type ScoringConfig } from './config.ts';
 import { paceRanks, type PracticePace } from './practice.ts';
+import type { SalaryEvent } from './salary.ts';
 import { scoreConstructors, scoreDrivers, type DriverWeekend, type WeekendContext } from './scoring.ts';
 
 /** One past race, as the model needs it. Positions are null when the driver had no result. */
@@ -61,6 +62,8 @@ export interface ProjectionsFile {
   names: Record<string, { code: string; name: string }>;
   /** Salary model replayed over this season's results; shown until the user enters real GridRival salaries. */
   estimatedSalaries: { drivers: Record<string, number>; constructors: Record<string, number> };
+  /** This season's finished races (fantasy points), so the app can roll the user's real salaries forward. */
+  salaryEvents?: SalaryEvent[];
   drivers: DriverProjection[];
   constructors: Projection[];
 }

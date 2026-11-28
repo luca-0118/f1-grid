@@ -74,3 +74,34 @@ export function replaySalaries(
 ): Record<string, number> {
   return events.reduce<Record<string, number>>((salaries, points, i) => applyEvent(salaries, points, kind, cfg, tiebreaks[i]), {});
 }
+
+/** One finished race's fantasy points, as published for salary updates. */
+export interface SalaryEvent {
+  round: number;
+  drivers: Record<string, number>;
+  constructors: Record<string, number>;
+  /** Race finish per driver: the tie-break for equal points. */
+  finish: Record<string, number>;
+}
+
+/**
+ * Bring known (real, user-entered) salaries forward through races that ran since they were entered, with
+ * GridRival's salary formula. Only the given elements are returned; nobody is invented.
+ */
+export function rollForward(
+  salaries: Record<string, number>,
+  events: SalaryEvent[],
+  cfg: SalaryConfig = DEFAULT_SALARY,
+): Record<string, number> {
+  let out = { ...salaries };
+  for (const e of events) {
+    const drivers = applyEvent(out, e.drivers, 'driver', cfg, e.finish);
+    // applyEvent echoes every input salary, so take only the constructors from the constructor pass.
+    const constructors = pick(applyEvent(out, e.constructors, 'constructor', cfg), e.constructors);
+    out = pick({ ...drivers, ...constructors }, salaries);
+  }
+  return out;
+}
+
+const pick = (from: Record<string, number>, keys: Record<string, unknown>) =>
+  Object.fromEntries(Object.entries(from).filter(([k]) => k in keys));
