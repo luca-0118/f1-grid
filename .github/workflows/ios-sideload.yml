@@ -1,0 +1,54 @@
+# Builds an UNSIGNED iPhone app (.ipa) for sideloading with Sideloadly or AltStore, which sign it with your own
+# Apple ID on install (free ID: re-sign every 7 days; paid developer account: 1 year). No Mac needed.
+# Run it from the Actions tab, then download the "GridRival-ipa" artifact.
+name: iOS sideload build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      # Inlined into the JS bundle at build time; where the app downloads projections from.
+      EXPO_PUBLIC_DATA_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Generate the native iOS project
+        working-directory: apps/mobile
+        run: npx expo prebuild --platform ios --clean
+
+      # The reminder is a local notification and needs no push entitlement; free Apple IDs cannot sign one.
+      - name: Remove push entitlement
+        working-directory: apps/mobile/ios
+        run: |
+          for f in */*.entitlements; do /usr/libexec/PlistBuddy -c "Delete :aps-environment" "$f" || true; done
+
+      - name: Build (unsigned, Release)
+        working-directory: apps/mobile/ios
+        run: |
+          set -o pipefail
+          WS=$(ls -d *.xcworkspace | head -1)
+          xcodebuild -workspace "$WS" -scheme "${WS%.xcworkspace}" -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" | tail -40
+
+      - name: Package .ipa
+        working-directory: apps/mobile/ios
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/*.app Payload/
+          zip -qry "$GITHUB_WORKSPACE/GridRival-unsigned.ipa" Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GridRival-ipa
+          path: GridRival-unsigned.ipa
+          retention-days: 30
