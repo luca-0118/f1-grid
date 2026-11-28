@@ -1,0 +1,17 @@
+node_modules/
+.expo/
+dist/
+web-build/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+ios/
+android/
+.DS_Store
+supabase/.temp/
+supabase/.branches/
+
+# produced by packages/data sync (published by GitHub Actions later)
+data/

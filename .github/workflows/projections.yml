@@ -1,0 +1,76 @@
+# Rebuilds projections from Jolpica + OpenF1 and publishes them, with the web app, to GitHub Pages.
+# GitHub cron can run late (minutes to an hour), so time-critical things (lockdown reminder) live on the device.
+name: Projections
+
+on:
+  schedule:
+    - cron: '17 */2 * * 5,6,0' # race weekends (Fri-Sun, UTC): every 2 h, picks up practice, sprint, qualifying
+    - cron: '17 6 * * 1-4' # weekdays: line-up, schedule and salary estimates after each race
+    - cron: '43 18 * * 1' # Monday after the 17:00 unlock: weekly backtest
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      # data/ holds the API cache (finished seasons are kept forever) and the last backtest.
+      - uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+
+      - run: npm test
+      - run: npm run project -w @gridrival/data
+      - name: Backtest (weekly, manual runs, or when missing)
+        if: github.event.schedule == '43 18 * * 1' || github.event_name == 'workflow_dispatch' || hashFiles('data/backtest.json') == ''
+        run: npm run backtest -w @gridrival/data
+
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: data
+          key: data-${{ github.run_id }}
+
+      - name: Build web app
+        working-directory: apps/mobile
+        env:
+          EXPO_BASE_URL: /${{ github.event.repository.name }}
+          EXPO_PUBLIC_DATA_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: npx expo export --platform web --output-dir ../../site
+
+      - name: Add data files and SPA fallback
+        run: |
+          cp data/projections.json data/backtest.json site/
+          cp site/index.html site/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
