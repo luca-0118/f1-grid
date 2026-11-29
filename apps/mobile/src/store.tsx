@@ -19,8 +19,8 @@ export interface Saved {
   contracts: Contract[];
   /** The user's talent driver (double points), one of their contracted drivers. */
   talentDriverId?: string;
-  /** A race the user fields only 4 drivers in; any other race uses the full roster. */
-  shortRace?: { year: number; round: number };
+  /** How many drivers the user fields (1–5); stays until changed. Undefined = the full 5. */
+  driverSlots?: number;
   reminder: { enabled: boolean; hoursBefore: number };
 }
 
@@ -46,7 +46,7 @@ export function sanitize(raw: unknown): Saved {
     salariesAsOf: num(r.salariesAsOf?.year) && num(r.salariesAsOf?.round) ? { year: r.salariesAsOf.year, round: r.salariesAsOf.round } : undefined,
     teamValue: num(r.teamValue) && r.teamValue > 0 ? r.teamValue : EMPTY.teamValue,
     talentDriverId: typeof r.talentDriverId === 'string' ? r.talentDriverId : undefined,
-    shortRace: num(r.shortRace?.year) && num(r.shortRace?.round) ? { year: r.shortRace.year, round: r.shortRace.round } : undefined,
+    driverSlots: num(r.driverSlots) && Number.isInteger(r.driverSlots) && r.driverSlots >= 1 && r.driverSlots <= 5 ? r.driverSlots : undefined,
     contracts: Array.isArray(r.contracts)
       ? r.contracts.filter((c) => typeof c?.elementId === 'string' && num(c.signedSalary) && num(c.racesLeft))
       : [],
@@ -88,7 +88,7 @@ type Store = Saved &
     salariesRolled: number;
     /** Salaries exactly as entered (valid for `salariesAsOf`), before rolling forward. */
     enteredSalaries: Record<string, number>;
-    /** Drivers fielded in the race shown: 4 when the user marked it short, else 5. */
+    /** Drivers the user fields (1–5, default 5). */
     driverSlots: number;
     loaded: boolean;
     refreshing: boolean;
@@ -179,8 +179,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     return { salaries: events.length ? rollForward(state.salaries, events) : state.salaries, count: events.length };
   }, [state.salaries, state.salariesAsOf, projections]);
 
-  const short = state.shortRace?.year === projections.race.year && state.shortRace?.round === projections.race.round;
-  const driverSlots = short ? 4 : 5;
+  const driverSlots = state.driverSlots ?? 5;
 
   const update = (patch: Partial<Saved>) =>
     setState((prev) => {

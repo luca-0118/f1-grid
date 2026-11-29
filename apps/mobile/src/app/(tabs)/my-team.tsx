@@ -1,6 +1,6 @@
 import { DEFAULT_CONTRACTS, DEFAULT_SCORING, type Contract } from '@gridrival/engine';
 import { router } from 'expo-router';
-import { Pressable, ScrollView, Switch, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { Button, NumberField, Panel, ui } from '@/components/ui';
 import { useNames, useStore } from '@/store';
 import { colors } from '@/theme';
@@ -65,21 +65,20 @@ export default function MyTeam() {
           {driverCount}/{MAX_DRIVERS} drivers · {constructorCount}/{MAX_CONSTRUCTORS} constructor · signed £{spent.toFixed(1)}M
         </Text>
         <View style={ui.row}>
-          <Text style={[ui.text, { flex: 1 }]}>Only 4 drivers this race ({projections.race.name.replace(' Grand Prix', '')})</Text>
-          <Switch
-            value={short}
-            onValueChange={(on) => update({ shortRace: on ? { year: projections.race.year, round: projections.race.round } : undefined })}
-            accessibilityLabel="Only 4 drivers this race"
-            trackColor={{ true: colors.accent, false: colors.border }}
-          />
+          <Text style={[ui.text, { flex: 1 }]}>Drivers I field</Text>
+          <Button label="−" onPress={() => update({ driverSlots: driverSlots - 1 })} disabled={driverSlots <= 1} />
+          <Text style={[ui.num, { width: 36, textAlign: 'center' }]} accessibilityLabel={`${driverSlots} of ${MAX_DRIVERS} drivers`}>
+            {driverSlots}/{MAX_DRIVERS}
+          </Text>
+          <Button label="+" onPress={() => update({ driverSlots: driverSlots + 1 })} disabled={driverSlots >= MAX_DRIVERS} />
         </View>
-        {short && <Text style={ui.muted}>Best Team picks 4 drivers and no talent driver. Back to 5 automatically next race.</Text>}
+        {short && <Text style={ui.muted}>Best Team picks {driverSlots} driver{driverSlots > 1 ? 's' : ''} and no talent driver (that needs all {MAX_DRIVERS} slots). Stays until you change it.</Text>}
         {contracts.length > 0 && (
           <Text style={ui.text}>
             Expected next race: <Text style={ui.num}>{expected.toFixed(0)} pts</Text>
             {talentDriverId && !talentActive ? (
               <Text style={[ui.muted, { color: colors.yellow }]}>
-                {short ? ' (no talent driver with 4 drivers)' : ` (talent counts once you have ${MAX_DRIVERS} drivers)`}
+                {short ? ` (no talent driver with ${driverSlots} drivers)` : ` (talent counts once you have ${MAX_DRIVERS} drivers)`}
               </Text>
             ) : null}
           </Text>
