@@ -1,6 +1,6 @@
 import { DEFAULT_CONTRACTS, DEFAULT_SCORING, type Contract } from '@gridrival/engine';
 import { router } from 'expo-router';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Switch, Text, View } from 'react-native';
 import { Button, NumberField, Panel, ui } from '@/components/ui';
 import { useNames, useStore } from '@/store';
 import { colors } from '@/theme';
@@ -9,7 +9,8 @@ const { drivers: MAX_DRIVERS, constructors: MAX_CONSTRUCTORS, minContractRaces, 
 const { maxSalary: TALENT_MAX, multiplier: TALENT_X } = DEFAULT_SCORING.talent;
 
 export default function MyTeam() {
-  const { contracts, teamValue, salaries, loaded, update, projections, talentDriverId } = useStore();
+  const { contracts, teamValue, salaries, loaded, update, projections, talentDriverId, driverSlots } = useStore();
+  const short = driverSlots < MAX_DRIVERS;
   const { codeOf, isDriver, nameOf, salaryOf } = useNames();
   if (!loaded) return null;
 
@@ -26,7 +27,7 @@ export default function MyTeam() {
   const spent = contracts.reduce((s, c) => s + c.signedSalary, 0);
   // Talent counts only on a full roster with a current salary under the limit (GridRival rules).
   const talentEligible = (id: string) => salaryOf(id).value <= TALENT_MAX;
-  const talentActive = !!talentDriverId && inTeam.has(talentDriverId) && driverCount === MAX_DRIVERS && talentEligible(talentDriverId);
+  const talentActive = !short && !!talentDriverId && inTeam.has(talentDriverId) && driverCount === MAX_DRIVERS && talentEligible(talentDriverId);
   const mean = (id: string) => (projections.drivers.find((d) => d.id === id) ?? projections.constructors.find((t) => t.id === id))?.mean ?? 0;
   const expected = contracts.reduce((s, c) => s + mean(c.elementId) * (talentActive && c.elementId === talentDriverId ? TALENT_X : 1), 0);
 
@@ -63,10 +64,24 @@ export default function MyTeam() {
         <Text style={ui.muted}>
           {driverCount}/{MAX_DRIVERS} drivers · {constructorCount}/{MAX_CONSTRUCTORS} constructor · signed £{spent.toFixed(1)}M
         </Text>
+        <View style={ui.row}>
+          <Text style={[ui.text, { flex: 1 }]}>Only 4 drivers this race ({projections.race.name.replace(' Grand Prix', '')})</Text>
+          <Switch
+            value={short}
+            onValueChange={(on) => update({ shortRace: on ? { year: projections.race.year, round: projections.race.round } : undefined })}
+            accessibilityLabel="Only 4 drivers this race"
+            trackColor={{ true: colors.accent, false: colors.border }}
+          />
+        </View>
+        {short && <Text style={ui.muted}>Best Team picks 4 drivers and no talent driver. Back to 5 automatically next race.</Text>}
         {contracts.length > 0 && (
           <Text style={ui.text}>
             Expected next race: <Text style={ui.num}>{expected.toFixed(0)} pts</Text>
-            {talentDriverId && !talentActive ? <Text style={[ui.muted, { color: colors.yellow }]}> (talent counts once you have {MAX_DRIVERS} drivers)</Text> : null}
+            {talentDriverId && !talentActive ? (
+              <Text style={[ui.muted, { color: colors.yellow }]}>
+                {short ? ' (no talent driver with 4 drivers)' : ` (talent counts once you have ${MAX_DRIVERS} drivers)`}
+              </Text>
+            ) : null}
           </Text>
         )}
       </Panel>

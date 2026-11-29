@@ -17,6 +17,8 @@ export interface OptimizeInput {
   contracts?: Contract[];
   /** How many of the best teams to return. */
   top?: number;
+  /** Drivers to field this race (default: the full roster). A short roster gets no talent driver (GridRival rule). */
+  driverSlots?: number;
 }
 
 export interface TeamOption {
@@ -52,7 +54,8 @@ export function optimizeTeam(
   scoring: ScoringConfig = DEFAULT_SCORING,
   contractCfg: ContractConfig = DEFAULT_CONTRACTS,
 ): TeamOption[] {
-  const { drivers, constructors, teamValue, contracts = [], top = 5 } = input;
+  const { drivers, constructors, teamValue, contracts = [], top = 5, driverSlots = contractCfg.drivers } = input;
+  const talentAllowed = driverSlots === contractCfg.drivers;
   const contracted = new Map(contracts.map((c) => [c.elementId, c]));
   const all = new Map([...drivers, ...constructors].map((e) => [e.id, e]));
   const cost = (e: Element) => contracted.get(e.id)?.signedSalary ?? e.salary;
@@ -71,14 +74,14 @@ export function optimizeTeam(
   const best: TeamOption[] = [];
   const better = (a: TeamOption, b: TeamOption) => a.points > b.points || (a.points === b.points && a.cost < b.cost);
 
-  for (const five of combinations(drivers, contractCfg.drivers)) {
+  for (const five of combinations(drivers, driverSlots)) {
     let driverCost = 0;
     let driverPoints = 0;
     let talent: Element | undefined;
     for (const d of five) {
       driverCost += cost(d);
       driverPoints += d.points;
-      if (d.salary <= scoring.talent.maxSalary && (!talent || d.points > talent.points)) talent = d;
+      if (talentAllowed && d.salary <= scoring.talent.maxSalary && (!talent || d.points > talent.points)) talent = d;
     }
     const points5 = driverPoints + (talent ? talent.points * (scoring.talent.multiplier - 1) : 0);
 

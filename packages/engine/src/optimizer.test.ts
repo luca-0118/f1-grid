@@ -56,3 +56,13 @@ describe('optimizeTeam', () => {
     expect(best!.budget).toBeCloseTo(109.85, 9);
   });
 });
+
+describe('short roster (4 drivers this race)', () => {
+  const drivers = [el('a', 100, 30), el('b', 90, 25), el('c', 80, 20), el('d', 70, 17), el('e', 60, 10), el('f', 10, 5)];
+  it('picks 4 drivers and no talent driver', () => {
+    const [best] = optimizeTeam({ drivers, constructors: [el('Y', 50, 5)], teamValue: 100, driverSlots: 4 });
+    expect(best!.drivers).toHaveLength(4);
+    expect(best!.talentDriverId).toBeUndefined();
+    expect(best).toMatchObject({ drivers: ['a', 'b', 'c', 'd'], points: 100 + 90 + 80 + 70 + 50 });
+  });
+});

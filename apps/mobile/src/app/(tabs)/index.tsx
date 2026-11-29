@@ -11,7 +11,7 @@ import { colors } from '@/theme';
 const DEFAULT_CONTRACT_RACES = 3;
 
 export default function BestTeam() {
-  const { salaries, teamValue, contracts, loaded, update, projections } = useStore();
+  const { salaries, teamValue, contracts, loaded, update, projections, driverSlots } = useStore();
   const { codeOf, nameOf, salaryOf } = useNames();
   const [signed, setSigned] = useState(false);
 
@@ -23,10 +23,11 @@ export default function BestTeam() {
         teamValue,
         contracts,
         top: 5,
+        driverSlots,
       }),
     // salaryOf only reads projections + salaries, both listed.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [salaries, teamValue, contracts, projections],
+    [salaries, teamValue, contracts, projections, driverSlots],
   );
 
   if (!loaded) return null;
