@@ -8,6 +8,7 @@ const tabs: { name: string; title: string; icon: IconName }[] = [
   { name: 'index', title: 'Best Team', icon: 'trophy' },
   { name: 'projections', title: 'Projections', icon: 'stats-chart' },
   { name: 'my-team', title: 'My Team', icon: 'people' },
+  { name: 'last-race', title: 'Last Race', icon: 'podium' },
   { name: 'backtest', title: 'Backtest', icon: 'time' },
   { name: 'settings', title: 'Settings', icon: 'settings' },
 ];

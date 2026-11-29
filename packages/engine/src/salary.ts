@@ -78,6 +78,7 @@ export function replaySalaries(
 /** One finished race's fantasy points, as published for salary updates. */
 export interface SalaryEvent {
   round: number;
+  name?: string;
   drivers: Record<string, number>;
   constructors: Record<string, number>;
   /** Race finish per driver: the tie-break for equal points. */
@@ -105,3 +106,18 @@ export function rollForward(
 
 const pick = (from: Record<string, number>, keys: Record<string, unknown>) =>
   Object.fromEntries(Object.entries(from).filter(([k]) => k in keys));
+
+/**
+ * Real salaries going into race `round`: the entered ones rolled forward through the races between their entry and
+ * `round`. Undefined when that race came before the entry (salary changes can't be run backwards).
+ */
+export function salariesBefore(
+  entered: Record<string, number>,
+  asOf: { year: number; round: number } | undefined,
+  events: SalaryEvent[],
+  year: number,
+  round: number,
+): Record<string, number> | undefined {
+  if (!asOf || asOf.year !== year || round < asOf.round) return undefined;
+  return rollForward(entered, events.filter((e) => e.round >= asOf.round && e.round < round));
+}

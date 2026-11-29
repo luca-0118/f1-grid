@@ -17,6 +17,8 @@ export interface Saved {
   salariesAsOf?: { year: number; round: number };
   teamValue: number;
   contracts: Contract[];
+  /** The user's talent driver (double points), one of their contracted drivers. */
+  talentDriverId?: string;
   reminder: { enabled: boolean; hoursBefore: number };
 }
 
@@ -41,6 +43,7 @@ export function sanitize(raw: unknown): Saved {
     salaries: Object.fromEntries(Object.entries(r.salaries ?? {}).filter(([, v]) => num(v) && v > 0)),
     salariesAsOf: num(r.salariesAsOf?.year) && num(r.salariesAsOf?.round) ? { year: r.salariesAsOf.year, round: r.salariesAsOf.round } : undefined,
     teamValue: num(r.teamValue) && r.teamValue > 0 ? r.teamValue : EMPTY.teamValue,
+    talentDriverId: typeof r.talentDriverId === 'string' ? r.talentDriverId : undefined,
     contracts: Array.isArray(r.contracts)
       ? r.contracts.filter((c) => typeof c?.elementId === 'string' && num(c.signedSalary) && num(c.racesLeft))
       : [],
@@ -80,6 +83,8 @@ type Store = Saved &
   Data & {
     /** Races the entered salaries were automatically updated through. */
     salariesRolled: number;
+    /** Salaries exactly as entered (valid for `salariesAsOf`), before rolling forward. */
+    enteredSalaries: Record<string, number>;
     loaded: boolean;
     refreshing: boolean;
     update: (patch: Partial<Saved>) => void;
@@ -178,7 +183,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     });
 
   return (
-    <Ctx.Provider value={{ ...state, ...data, salaries: rolled.salaries, salariesRolled: rolled.count, loaded, refreshing, update, refresh }}>
+    <Ctx.Provider value={{ ...state, ...data, salaries: rolled.salaries, salariesRolled: rolled.count, enteredSalaries: state.salaries, loaded, refreshing, update, refresh }}>
       {children}
     </Ctx.Provider>
   );

@@ -49,7 +49,7 @@ export default function BestTeam() {
   const signTeam = (o: TeamOption) => {
     const kept = contracts.filter((c) => o.keep.includes(c.elementId));
     const fresh = o.sign.map((id) => ({ elementId: id, signedSalary: salaryOf(id, salaries).value, racesLeft: DEFAULT_CONTRACT_RACES }));
-    update({ contracts: [...kept, ...fresh], teamValue: o.budget });
+    update({ contracts: [...kept, ...fresh], teamValue: o.budget, talentDriverId: o.talentDriverId });
     setSigned(true);
   };
 

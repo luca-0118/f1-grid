@@ -45,6 +45,7 @@ export function seasonEvents(seasons: Season[], year: number, beforeRound = Infi
       const { weekend, ctx } = buildWeekend(seasons, { year, round: Number(r.round) });
       return {
         round: Number(r.round),
+        name: r.raceName,
         drivers: Object.fromEntries(scoreDrivers(weekend, ctx).map((b) => [b.driverId, b.total])),
         constructors: Object.fromEntries(scoreConstructors(weekend).map((c) => [c.constructorId, c.total])),
         finish: Object.fromEntries(weekend.map((d) => [d.driverId, d.race.position ?? weekend.length + 1])),

@@ -1,4 +1,4 @@
-import { DEFAULT_CONTRACTS, type Contract } from '@gridrival/engine';
+import { DEFAULT_CONTRACTS, DEFAULT_SCORING, type Contract } from '@gridrival/engine';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { Button, NumberField, Panel, ui } from '@/components/ui';
@@ -6,15 +6,17 @@ import { useNames, useStore } from '@/store';
 import { colors } from '@/theme';
 
 const { drivers: MAX_DRIVERS, constructors: MAX_CONSTRUCTORS, minContractRaces, maxContractRaces } = DEFAULT_CONTRACTS;
+const { maxSalary: TALENT_MAX, multiplier: TALENT_X } = DEFAULT_SCORING.talent;
 
 export default function MyTeam() {
-  const { contracts, teamValue, salaries, loaded, update, projections } = useStore();
+  const { contracts, teamValue, salaries, loaded, update, projections, talentDriverId } = useStore();
   const { codeOf, isDriver, nameOf, salaryOf } = useNames();
   if (!loaded) return null;
 
   const setContract = (id: string, patch: Partial<Contract>) =>
     update({ contracts: contracts.map((c) => (c.elementId === id ? { ...c, ...patch } : c)) });
-  const remove = (id: string) => update({ contracts: contracts.filter((c) => c.elementId !== id) });
+  const remove = (id: string) =>
+    update({ contracts: contracts.filter((c) => c.elementId !== id), ...(id === talentDriverId ? { talentDriverId: undefined } : {}) });
   const add = (id: string) =>
     update({ contracts: [...contracts, { elementId: id, signedSalary: salaryOf(id, salaries).value, racesLeft: minContractRaces }] });
 
@@ -22,6 +24,11 @@ export default function MyTeam() {
   const constructorCount = contracts.length - driverCount;
   const inTeam = new Set(contracts.map((c) => c.elementId));
   const spent = contracts.reduce((s, c) => s + c.signedSalary, 0);
+  // Talent counts only on a full roster with a current salary under the limit (GridRival rules).
+  const talentEligible = (id: string) => salaryOf(id).value <= TALENT_MAX;
+  const talentActive = !!talentDriverId && inTeam.has(talentDriverId) && driverCount === MAX_DRIVERS && talentEligible(talentDriverId);
+  const mean = (id: string) => (projections.drivers.find((d) => d.id === id) ?? projections.constructors.find((t) => t.id === id))?.mean ?? 0;
+  const expected = contracts.reduce((s, c) => s + mean(c.elementId) * (talentActive && c.elementId === talentDriverId ? TALENT_X : 1), 0);
 
   const picker = (kind: 'driver' | 'constructor') => {
     const list = kind === 'driver' ? projections.drivers : projections.constructors;
@@ -56,6 +63,12 @@ export default function MyTeam() {
         <Text style={ui.muted}>
           {driverCount}/{MAX_DRIVERS} drivers · {constructorCount}/{MAX_CONSTRUCTORS} constructor · signed £{spent.toFixed(1)}M
         </Text>
+        {contracts.length > 0 && (
+          <Text style={ui.text}>
+            Expected next race: <Text style={ui.num}>{expected.toFixed(0)} pts</Text>
+            {talentDriverId && !talentActive ? <Text style={[ui.muted, { color: colors.yellow }]}> (talent counts once you have {MAX_DRIVERS} drivers)</Text> : null}
+          </Text>
+        )}
       </Panel>
 
       {contracts.length === 0 && (
@@ -65,6 +78,26 @@ export default function MyTeam() {
         <Panel key={c.elementId} style={{ paddingVertical: 8 }}>
           <View style={ui.row}>
             <Text style={[ui.text, { flex: 1 }]}>{nameOf(c.elementId)}</Text>
+            {isDriver(c.elementId) && (
+              <Pressable
+                onPress={() => update({ talentDriverId: talentDriverId === c.elementId ? undefined : c.elementId })}
+                disabled={!talentEligible(c.elementId)}
+                accessibilityRole="switch"
+                accessibilityState={{ checked: talentDriverId === c.elementId, disabled: !talentEligible(c.elementId) }}
+                accessibilityLabel={`Talent driver (double points): ${nameOf(c.elementId)}`}
+                hitSlop={6}
+                style={{
+                  borderWidth: 1,
+                  borderColor: talentDriverId === c.elementId ? colors.purple : colors.border,
+                  paddingVertical: 4,
+                  paddingHorizontal: 8,
+                  opacity: talentEligible(c.elementId) ? 1 : 0.3,
+                }}>
+                <Text style={[ui.buttonText, { color: talentDriverId === c.elementId ? colors.purple : colors.muted }]}>
+                  {talentEligible(c.elementId) ? `${TALENT_X}×` : `>£${TALENT_MAX}M`}
+                </Text>
+              </Pressable>
+            )}
             <Pressable onPress={() => remove(c.elementId)} accessibilityRole="button" accessibilityLabel={`Remove ${nameOf(c.elementId)}`} hitSlop={8}>
               <Text style={[ui.buttonText, { color: colors.muted }]}>✕</Text>
             </Pressable>

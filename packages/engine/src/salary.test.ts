@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyEvent, defaultSalary, rankByPoints, replaySalaries, rollForward, salaryChange } from './salary.ts';
+import { applyEvent, defaultSalary, rankByPoints, replaySalaries, rollForward, salariesBefore, salaryChange } from './salary.ts';
 
 describe('rankByPoints', () => {
   it('ranks highest points first; ties without a tie-break share the better rank', () =>
@@ -67,4 +67,18 @@ describe('rollForward (auto-updating entered salaries)', () => {
     expect(rollForward({ max_verstappen: 32.2, mclaren: 24.5 }, events)).toEqual({ max_verstappen: 32.6, mclaren: 25.8 });
   });
   it('no races since entry = unchanged', () => expect(rollForward({ a: 10 }, [])).toEqual({ a: 10 }));
+});
+
+describe('salariesBefore (prices going into a past race)', () => {
+  const events = [{ round: 22, drivers: { a: 200, b: 1 }, constructors: {}, finish: { a: 1, b: 2 } }];
+  const asOf = { year: 2026, round: 22 };
+  it('the race they were entered for = as entered; a later race = rolled through the races between', () => {
+    expect(salariesBefore({ a: 32.2 }, asOf, events, 2026, 22)).toEqual({ a: 32.2 });
+    expect(salariesBefore({ a: 32.2 }, asOf, events, 2026, 23)).toEqual({ a: 32.6 });
+  });
+  it('earlier races, another season or nothing entered = unknown', () => {
+    expect(salariesBefore({ a: 32.2 }, asOf, events, 2026, 21)).toBeUndefined();
+    expect(salariesBefore({ a: 32.2 }, asOf, events, 2027, 23)).toBeUndefined();
+    expect(salariesBefore({}, undefined, events, 2026, 23)).toBeUndefined();
+  });
 });
