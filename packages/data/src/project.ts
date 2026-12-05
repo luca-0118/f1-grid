@@ -32,7 +32,7 @@ export function estimateSalaries(seasons: Season[], year: number, beforeRound = 
   const scored = seasonEvents(seasons, year, beforeRound);
   return {
     drivers: replaySalaries(scored.map((s) => s.drivers), 'driver', undefined, scored.map((s) => s.finish)),
-    constructors: replaySalaries(scored.map((s) => s.constructors), 'constructor'),
+    constructors: replaySalaries(scored.map((s) => s.constructors), 'constructor', undefined, scored.map((s) => s.finish)),
   };
 }
 
@@ -48,9 +48,23 @@ export function seasonEvents(seasons: Season[], year: number, beforeRound = Infi
         name: r.raceName,
         drivers: Object.fromEntries(scoreDrivers(weekend, ctx).map((b) => [b.driverId, b.total])),
         constructors: Object.fromEntries(scoreConstructors(weekend).map((c) => [c.constructorId, c.total])),
-        finish: Object.fromEntries(weekend.map((d) => [d.driverId, d.race.position ?? weekend.length + 1])),
+        finish: raceFinish(weekend),
       };
     });
+}
+
+/**
+ * Salary tie-breaks: each driver's race finish, and each constructor's best driver finish (GridRival, Qatar 2026:
+ * Racing Bulls, Haas and Alpine all on 106 ranked by their best finishers P9, P11, P13).
+ */
+function raceFinish(weekend: ReturnType<typeof buildWeekend>['weekend']): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const d of weekend) {
+    const pos = d.race.position ?? weekend.length + 1;
+    out[d.driverId] = pos;
+    out[d.constructorId] = Math.min(out[d.constructorId] ?? Infinity, pos);
+  }
+  return out;
 }
 
 /** First scheduled race of the latest season without results. */

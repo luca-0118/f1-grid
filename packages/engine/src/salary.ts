@@ -26,17 +26,15 @@ export function defaultSalary(rank: number, kind: ElementKind, cfg: SalaryConfig
 
 /**
  * GridRival salary change after one event: (default[rank] − current) / 4, rounded toward zero to £0.1M,
- * clamped to ±£2M (drivers) / ±£3M (constructors), at least ±£0.1M when the difference is not zero.
+ * clamped to ±£2M (drivers) / ±£3M (constructors). No minimum step: a £0.2M difference gives 0 (Qatar 2026:
+ * Colapinto and Sainz unchanged).
  */
 export function salaryChange(current: number, rank: number, kind: ElementKind, cfg: SalaryConfig = DEFAULT_SALARY): number {
   // Integer steps (tenths of £1M) so 0.1 + 0.2 style float drift can't flip a rounding.
   const toSteps = (x: number) => Math.round(x / cfg.step);
   const diff = toSteps(defaultSalary(rank, kind, cfg)) - toSteps(current);
-  if (diff === 0) return 0;
   const max = toSteps(kind === 'driver' ? cfg.driverMaxChange : cfg.constructorMaxChange);
-  let steps = Math.trunc(diff / cfg.divisor);
-  if (steps === 0) steps = Math.sign(diff);
-  steps = Math.max(-max, Math.min(max, steps));
+  const steps = Math.max(-max, Math.min(max, Math.trunc(diff / cfg.divisor))) || 0; // no -0
   return round1(steps * cfg.step);
 }
 
@@ -81,7 +79,7 @@ export interface SalaryEvent {
   name?: string;
   drivers: Record<string, number>;
   constructors: Record<string, number>;
-  /** Race finish per driver: the tie-break for equal points. */
+  /** Tie-break for equal points: race finish per driver, best driver finish per constructor. */
   finish: Record<string, number>;
 }
 
@@ -98,7 +96,7 @@ export function rollForward(
   for (const e of events) {
     const drivers = applyEvent(out, e.drivers, 'driver', cfg, e.finish);
     // applyEvent echoes every input salary, so take only the constructors from the constructor pass.
-    const constructors = pick(applyEvent(out, e.constructors, 'constructor', cfg), e.constructors);
+    const constructors = pick(applyEvent(out, e.constructors, 'constructor', cfg, e.finish), e.constructors);
     out = pick({ ...drivers, ...constructors }, salaries);
   }
   return out;

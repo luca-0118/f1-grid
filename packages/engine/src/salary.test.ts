@@ -31,8 +31,8 @@ describe('salary change = (default − current) / 4, toward zero to £0.1M, clam
     ['diff −0.6 → −0.15 → −0.1', 21.8, 9, -0.1],
     ['diff +5.2 → +1.3', 28.8, 1, 1.3],
     ['no difference → 0', 34.0, 1, 0],
-    ['tiny +0.1 difference → minimum +0.1', 33.9, 1, 0.1],
-    ['tiny −0.3 difference → minimum −0.1', 19.9, 10, -0.1],
+    ['tiny +0.1 difference → 0 (no minimum step)', 33.9, 1, 0],
+    ['−0.3 difference → 0 (Qatar 2026: Sainz −0.2 stayed)', 19.9, 10, 0],
     ['big gain clamps at +2 for drivers', 20.0, 1, 2],
     ['big loss clamps at −2 for drivers', 20.0, 22, -2],
   ])('driver: %s', (_label, current, rank, expected) => expect(salaryChange(current, rank, 'driver')).toBe(expected));
